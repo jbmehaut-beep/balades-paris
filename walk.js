@@ -19,7 +19,7 @@ const card=o=>o.w2?`<div class="mapcard">${svg(o.w2,box(all(o.w2),46,1.25),-1,0)
 
 let o,w,k,ph,mode='pied',pos,tm=null,run=0,watch=null,full=false,paused=false;
 const g=()=>o.g.find(x=>x[0]===w.st[k][2]);
-function voice(list,end){const me=++run;let i=0;const nx=async()=>{if(me!==run)return;if(i>=list.length)return end&&end();const f=son(list[i++]);if(src(f)===f){await load(f);if(me!==run)return}snd.src=src(f);snd.play().catch(e=>{if(me!==run||e.name==='AbortError')return;$('wmsg').textContent='Le son n’a pas démarré. Touchez « Réécouter ».'})};snd.onended=nx;nx()}
+function voice(list,end){const me=++run;let i=0;const nx=async()=>{if(me!==run)return;if(i>=list.length)return end&&end();const f=son(list[i++]);if(src(f)===f){await load(f);if(me!==run)return}snd.src=src(f);snd.play().catch(e=>{if(me!==run||e.name==='AbortError')return;msg('Le son n’a pas démarré. Touchez « Réécouter ».')})};snd.onended=nx;nx()}
 function quiet(){run++;snd.pause()}
 /* tracé jusqu'à l'arrêt suivant */
 const D2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -31,32 +31,38 @@ function mapv(){const vb=full?box(all(w),40,ar()):box([pos||w.st[k],w.st[k]],130
 const ar=()=>{const r=$('wmap').getBoundingClientRect();return r.width&&r.height?r.width/r.height:1.2};
 function dot(){const d=$('wmap').querySelector('#wdot');if(d&&pos){d.setAttribute('cx',pos[0]);d.setAttribute('cy',pos[1])}}
 const metres=()=>Math.round(D2(pos,w.st[k])*mpp(w.c));
-function text(){const s=w.st[k],c=g(),stop=ph==='stop';
- $('wt').textContent=ph==='fin'?'Balade terminée':stop?`Arrêt ${k+1} sur ${w.st.length}`:`Vers l’arrêt ${k+1} sur ${w.st.length}`;
- $('wb').innerHTML=ph==='fin'?`<p>C’était le dernier arrêt de cette balade. Vous pouvez reprendre votre route.</p>`:
- `<p class="cue ${stop?'here':''}"><b>${stop?'Arrêtez-vous ici':'Marchez jusqu’à'}</b><span>${s[3][0].toUpperCase()+s[3].slice(1)}.</span></p><h2>${s[2]}</h2>${photo(s[2],src)}<p>${c[1]}</p>`;
- $('wgo').textContent=ph==='fin'?'Recommencer':mode==='sim'?(paused?'Reprendre':'Pause'):stop?(k+1<w.st.length?'Arrêt suivant':'Terminer'):'J’y suis';
- $('wre').hidden=ph==='fin';$('wbk').disabled=!k&&ph!=='fin';
- $('wmsg').textContent=mode==='sim'?'Position simulée':mode==='pied'?(stop?'':'Touchez « J’y suis » en arrivant.'):$('wmsg').textContent}
+let note='';
+function msg(m){note=m;const e=$('wnote');if(e)e.textContent=m}
+function text(){const s=w.st[k],c=g(),stop=ph==='stop',fin=ph==='fin',p=PH[PT[s[2]]],f=p&&`p/${PT[s[2]]}.jpg`;
+ $('wt').textContent=fin?'Terminé':`${k+1} sur ${w.st.length}`;
+ $('wcue').className=stop?'here':'';
+ $('wcue').innerHTML=fin?'<b>Balade terminée</b> Vous pouvez reprendre votre route.':`<b>${stop?'Arrêtez-vous ici :':'Allez jusqu’à :'}</b> ${s[3]}.<small id="wnote"></small>`;
+ if(!fin)msg(mode==='sim'?'':mode==='pied'?(stop?'':'Touchez « J’y suis » en arrivant.'):note);
+ $('wscr').classList.toggle('noph',!p);$('wph').innerHTML=p?`<img data-f="${f}" class="${p[2]>p[3]*1.15?'pay':''}" src="${src(f)}" alt="${p[0]}">`:'';
+ $('wh').innerHTML=`<h2>${s[2]}</h2><span>Texte plus bas ↓</span>`;
+ $('wtx').innerHTML=`<p>${c[1]}</p>${p?`<p class="dim">Photo : ${p[0]}. <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[1])}">Crédit</a></p>`:''}<p class="dim">Carte © contributeurs OpenStreetMap</p>`;
+ $('wgo').textContent=fin?'Recommencer':mode==='sim'?(paused?'Reprendre':'Pause'):stop?(k+1<w.st.length?'Arrêt suivant':'Terminer'):'J’y suis';
+ $('wre').disabled=fin;$('wbk').disabled=!k&&!fin}
 function draw(){mapv();text()}
-function toward(){ph='walk';paused=false;clearInterval(tm);const s=w.st[k],a=pos||w.p[0];if(!pos)pos=a.slice();draw();$('wb').scrollTop=0;
+function toward(){ph='walk';paused=false;clearInterval(tm);const s=w.st[k],a=pos||w.p[0];if(!pos)pos=a.slice();draw();$('wmid').scrollTop=0;
  for(const f of [son(cue(w.st[Math.min(k+1,w.st.length-1)])),son(g()),`p/${PT[s[2]]}.jpg`])load(f);
  voice([cue(s)],()=>{if(mode==='sim')glide(route(a,s))});if(mode==='gps')near()}
 function glide(r){let L=0;for(let i=1;i<r.length;i++)L+=D2(r[i-1],r[i]);const T=Math.max(1800,Math.min(7000,L*22)),st=60;let e=0;clearInterval(tm);
  tm=setInterval(()=>{if(paused)return;e+=st;let d=L*Math.min(1,e/T),i=1;while(i<r.length-1&&d>D2(r[i-1],r[i]))d-=D2(r[i-1],r[i++]);const n=D2(r[i-1],r[i])||1,q=Math.min(1,d/n);pos=[0,1].map(z=>r[i-1][z]+(r[i][z]-r[i-1][z])*q);dot();if(e>=T){clearInterval(tm);arrive()}},st)}
-function arrive(){if(ph==='stop')return;ph='stop';clearInterval(tm);if(mode!=='gps')pos=[w.st[k][0],w.st[k][1]];try{navigator.vibrate?.([200,100,200])}catch{}draw();$('wb').scrollTop=0;
+function arrive(){if(ph==='stop')return;ph='stop';clearInterval(tm);if(mode!=='gps')pos=[w.st[k][0],w.st[k][1]];try{navigator.vibrate?.([200,100,200])}catch{}draw();$('wmid').scrollTop=0;
  voice([ICI,g()],()=>{if(mode==='sim')tm=setTimeout(()=>{if(!paused)next()},1400);else if(mode==='gps')next()})}
 function next(){clearInterval(tm);if(k+1<w.st.length){k++;toward()}else{ph='fin';draw();voice([FIN])}}
-function near(){if(mode!=='gps'||ph!=='walk'||!w.fix)return;const m=metres();$('wmsg').textContent=`GPS actif : arrêt à ${m} m`;if(m<=(w.bateau?140:30))arrive()}
-function setMode(m){mode=m;document.querySelectorAll('#wmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}w.fix=false;
- if(m==='gps'){$('wmsg').textContent='Recherche de votre position…';watch=navigator.geolocation.watchPosition(p=>{const q=toPx(w.c,p.coords.latitude,p.coords.longitude);if(q[0]<0||q[1]<0||q[0]>1351||q[1]>892){$('wmsg').textContent='Vous êtes hors de cette carte. Simulez, ou avancez avec « J’y suis ».';return}pos=q;w.fix=true;if(ph==='walk'){mapv();near()}else dot()},e=>{$('wmsg').textContent=e.code===1?'Localisation refusée dans les réglages du téléphone.':'Position introuvable pour le moment.'},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}}
-function open(x,m){o=x;w=x.w2;k=0;w.at=0;pos=null;full=false;$('wdlg').showModal();document.body.style.overflow='hidden';w.st.forEach(s=>load(`p/${PT[s[2]]}.jpg`));o.g.forEach(c=>load(son(c)));w.st.forEach(s=>load(son(cue(s))));load(son(ICI));load(son(FIN));setMode(m);toward()}
+function near(){if(mode!=='gps'||ph!=='walk'||!w.fix)return;const m=metres();msg(`GPS actif : arrêt à ${m} m`);if(m<=(w.bateau?140:30))arrive()}
+function setMode(m){mode=m;$('wmode').value=m;if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}w.fix=false;
+ if(m==='gps'){msg('Recherche de votre position…');watch=navigator.geolocation.watchPosition(p=>{const q=toPx(w.c,p.coords.latitude,p.coords.longitude);if(q[0]<0||q[1]<0||q[0]>1351||q[1]>892){msg('Vous êtes hors de cette carte. Simulez, ou avancez avec « J’y suis ».');return}pos=q;w.fix=true;if(ph==='walk'){mapv();near()}else dot()},e=>{msg(e.code===1?'Localisation refusée dans les réglages du téléphone.':'Position introuvable pour le moment.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}}
+function open(x,m){o=x;w=x.w2;k=0;w.at=0;pos=null;full=false;$('wfull').textContent='Tout le trajet';$('wbig').hidden=true;$('wdlg').showModal();document.body.style.overflow='hidden';w.st.forEach(s=>load(`p/${PT[s[2]]}.jpg`));o.g.forEach(c=>load(son(c)));w.st.forEach(s=>load(son(cue(s))));load(son(ICI));load(son(FIN));setMode(m);toward()}
 function close(){quiet();clearInterval(tm);if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}document.body.style.overflow='';$('wdlg').close()}
 $('wx').onclick=close;$('wdlg').addEventListener('cancel',e=>{e.preventDefault();close()});
 $('wgo').onclick=()=>{if(ph==='fin'){k=0;w.at=0;pos=null;toward()}else if(mode==='sim'){paused=!paused;if(paused)snd.pause();else if(snd.src&&!snd.ended)snd.play().catch(()=>{});else if(ph==='stop')next();text()}else if(ph==='walk')arrive();else next()};
 $('wre').onclick=()=>{paused=false;clearInterval(tm);if(ph==='stop'){ph='walk';arrive()}else toward()};
 $('wbk').onclick=()=>{if(ph!=='fin')k=Math.max(0,k-1);w.at=0;pos=[w.st[Math.max(0,k-1)][0],w.st[Math.max(0,k-1)][1]];toward()};
-$('wfull').onclick=()=>{full=!full;$('wfull').textContent=full?'Me suivre':'Tout voir';mapv()};
-$('wmode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;const m=b.dataset.m;setMode(m);if(ph==='walk')toward();else text()};
+$('wfull').onclick=()=>{full=!full;$('wfull').textContent=full?'Me suivre':'Tout le trajet';mapv()};
+$('wmode').onchange=e=>{setMode(e.target.value);if(ph==='walk')toward();else text()};
+$('wph').onclick=()=>{$('wbig').innerHTML=$('wph').innerHTML;$('wbig').hidden=false};$('wbig').onclick=()=>{$('wbig').hidden=true};
 $('wmap').onclick=e=>{const s=e.target.closest('[data-s]');if(s){k=+s.dataset.s;w.at=0;toward()}};
 return {card,open,load,src}})();
