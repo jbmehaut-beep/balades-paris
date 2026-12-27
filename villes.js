@@ -13,7 +13,7 @@ const vue=document.getElementById('vue'),titre=document.getElementById('titre'),
 const accueil=()=>{const d=document.createElement('div');d.className='villes';
  d.innerHTML='<p>Choisissez une ville, puis une balade commentée.</p>'+VILLES.map(v=>`<a class="ville" href="#${v.id}"><img src="${v.photo}" alt=""><div><h2>${v.nom}</h2><p>${v.texte}</p><small>${v.balades.length} balades</small></div></a>`).join('');return d};
 const page=v=>{const d=document.createElement('div');d.className='cz';
- d.affiche=CARTE(d,v.balades.map(o=>({i:o.i,t:o.t,w:o.w2,gr:v.groupe(o)})),v.quartiers,{ville:v,vignettes:true,open:i=>WALK.open(v.balades.find(o=>o.i===i),navigator.geolocation?'gps':'pied')});return d};
+ d.affiche=CARTE(d,v.balades.map(o=>({i:o.i,t:o.t,w:o.w2,m:WALK.mesure(o),gr:v.groupe(o)})),v.quartiers,{ville:v,vignettes:true,open:i=>WALK.open(v.balades.find(o=>o.i===i),navigator.geolocation?'gps':'pied')});return d};
 /* l'adresse suit la ville, pour que le bouton retour et les liens partagés fonctionnent */
 function route(){const v=VILLES.find(v=>'#'+v.id===location.hash),k=v?v.id:'';WALK.close();
  const neuf=!pages[k],d=pages[k]??=v?page(v):accueil();vue.replaceChildren(d);if(neuf)d.affiche?.();

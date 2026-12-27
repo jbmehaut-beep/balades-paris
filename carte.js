@@ -1,9 +1,9 @@
 /* Carte d'une ville : un numéro par balade, posé au point de départ ; toucher un numéro montre son circuit.
-   L : [{i,t,w,gr,q}], G : [[clé, nom, couleur]], o.ville : {nom, carte} ; renvoie la fonction qui affiche la carte */
+   L : [{i,t,w,gr,m,q}], m : distance et durée, G : [[clé, nom, couleur]], o.ville : {nom, carte} ; renvoie la fonction qui affiche la carte */
 const CARTE=(el,L,G,o)=>{
  const col=Object.fromEntries(G.map(g=>[g[0],g[2]]));let gr=null,sel=null,circuit=false;
  L.forEach((b,n)=>{b.n=n+1;b.geo=WALK.depart(b.w);b.xy=WALK.surCarte(o.ville.carte,...b.geo);b.f=`p/${b.w.v||PT[b.w.st[Math.min(1,b.w.st.length-1)][2]]}.jpg`;
-  b.d=b.w.bateau?'le port de la Bourdonnais, au pied de la tour Eiffel':b.w.st[0][3];b.k=b.w.st.length+' arrêts'});
+  b.d=b.w.bateau?'le port de la Bourdonnais, au pied de la tour Eiffel':b.w.st[0][3];b.k=`${b.m} · ${b.w.st.length} arrêts`});
  el.innerHTML='<div class="cch"></div><div id="cmap"></div><div id="csel" aria-live="polite"></div><div id="clis"></div>';
  const [ch,map,card,lis]=el.children,vus=()=>L.filter(b=>gr===null||b.gr===gr);
  function cadre(l,ar){const x=l.map(b=>b.xy[0]),y=l.map(b=>b.xy[1]);let x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y);
