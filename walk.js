@@ -24,6 +24,13 @@ let o,w,k,ph,mode='pied',pos,tm=null,run=0,watch=null,full=false,paused=false;
 const g=()=>o.g.find(x=>x[0]===w.st[k][2]);
 function voice(list,end){const me=++run;let i=0;const nx=async()=>{if(me!==run)return;if(i>=list.length)return end&&end();const f=son(list[i++]);if(src(f)===f){await load(f);if(me!==run)return}snd.src=src(f);snd.play().catch(e=>{if(me!==run||e.name==='AbortError')return;msg('Le son n’a pas démarré. Touchez « Réécouter ».')})};snd.onended=nx;nx()}
 function quiet(){run++;snd.pause()}
+/* écran gardé allumé tant que la balade est ouverte : verrouillé, le téléphone coupe le GPS.
+   Le navigateur relâche le verrou quand la page passe à l'arrière-plan, on le redemande au retour. */
+let ecran=null,demande=false;
+async function eveil(){if(demande||ecran||document.hidden||!$('wdlg').open||!navigator.wakeLock)return;demande=true;
+ try{const v=await navigator.wakeLock.request('screen');if($('wdlg').open){ecran=v;v.addEventListener('release',()=>{if(ecran===v)ecran=null})}else v.release()}catch{}demande=false}
+function veille(){const v=ecran;ecran=null;v?.release().catch(()=>{})}
+document.addEventListener('visibilitychange',eveil);
 /* tracé jusqu'à l'arrêt suivant */
 const D2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function route(a,b){const s=[];for(let i=1;i<w.p.length;i++){const n=Math.max(1,Math.ceil(D2(w.p[i-1],w.p[i])/3));for(let j=0;j<n;j++)s.push([0,1].map(q=>w.p[i-1][q]+(w.p[i][q]-w.p[i-1][q])*j/n))}s.push(w.p.at(-1));
@@ -58,9 +65,9 @@ function next(){clearInterval(tm);if(k+1<w.st.length){k++;toward()}else{ph='fin'
 function near(){if(mode!=='gps'||ph!=='walk'||!w.fix)return;const m=metres();msg(`GPS actif : arrêt à ${m} m`);if(m<=(w.bateau?140:30))arrive()}
 function setMode(m){mode=m;$('wmode').value=m;if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}w.fix=false;
  if(m==='gps'){pos=null;msg('Recherche de votre position…');watch=navigator.geolocation.watchPosition(p=>{const q=toPx(w.c,p.coords.latitude,p.coords.longitude);if(q[0]<0||q[1]<0||q[0]>1351||q[1]>892){w.fix=false;if(pos){pos=null;mapv()}msg(`GPS actif : vous êtes à ${loin(p.coords)} de cet arrêt, hors de la carte.`);return}pos=q;w.fix=true;if(ph==='walk'){mapv();near()}else dot()},e=>{msg(e.code===1?'Localisation refusée dans les réglages du téléphone.':'Position introuvable pour le moment.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}}
-function open(x,m){o=x;w=x.w2;k=0;w.at=0;pos=null;full=false;$('wfull').textContent='Tout le trajet';$('wbig').hidden=true;$('wdlg').showModal();document.body.style.overflow='hidden';w.st.forEach(s=>load(`p/${PT[s[2]]}.jpg`));o.g.forEach(c=>load(son(c)));w.st.forEach(s=>load(son(cue(s))));load(son(ICI));load(son(FIN));setMode(m);toward()}
-function close(){quiet();clearInterval(tm);if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}document.body.style.overflow='';$('wdlg').close()}
-$('wx').onclick=close;$('wdlg').addEventListener('cancel',e=>{e.preventDefault();close()});
+function open(x,m){o=x;w=x.w2;k=0;w.at=0;pos=null;full=false;$('wfull').textContent='Tout le trajet';$('wbig').hidden=true;$('wdlg').showModal();eveil();document.body.style.overflow='hidden';w.st.forEach(s=>load(`p/${PT[s[2]]}.jpg`));o.g.forEach(c=>load(son(c)));w.st.forEach(s=>load(son(cue(s))));load(son(ICI));load(son(FIN));setMode(m);toward()}
+function close(){quiet();clearInterval(tm);if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}document.body.style.overflow='';$('wdlg').close();veille()}
+$('wdlg').addEventListener('click',eveil);$('wx').onclick=close;$('wdlg').addEventListener('cancel',e=>{e.preventDefault();close()});
 $('wgo').onclick=()=>{if(ph==='fin'){k=0;w.at=0;pos=null;toward()}else if(mode==='sim'){paused=!paused;if(paused)snd.pause();else if(snd.src&&!snd.ended)snd.play().catch(()=>{});else if(ph==='stop')next();text()}else if(ph==='walk')arrive();else next()};
 $('wre').onclick=()=>{paused=false;clearInterval(tm);if(ph==='stop'){ph='walk';arrive()}else toward()};
 $('wbk').onclick=()=>{if(ph!=='fin')k=Math.max(0,k-1);w.at=0;if(mode!=='gps')pos=[w.st[Math.max(0,k-1)][0],w.st[Math.max(0,k-1)][1]];toward()};
