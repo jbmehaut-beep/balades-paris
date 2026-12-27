@@ -7,6 +7,9 @@ async function load(f){if(typeof PK!=='undefined')return PK.get(f);if(mem[f])ret
 const my=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360));
 const sc=c=>256*2**MP[c][2]*.9;
 const toPx=(c,la,lo)=>[675.5+(lo-MP[c][1])/360*sc(c),446-(my(la)-my(MP[c][0]))/(2*Math.PI)*sc(c)];
+/* distance réelle entre le téléphone et l'arrêt */
+const toGeo=(c,x,y)=>[Math.atan(Math.sinh(my(MP[c][0])-(y-446)*2*Math.PI/sc(c)))*180/Math.PI,MP[c][1]+(x-675.5)/sc(c)*360];
+const loin=c=>{const [a,b]=toGeo(w.c,w.st[k][0],w.st[k][1]),r=Math.PI/180,h=Math.sin((c.latitude-a)*r/2)**2+Math.cos(a*r)*Math.cos(c.latitude*r)*Math.sin((c.longitude-b)*r/2)**2,m=12742e3*Math.asin(Math.sqrt(h));return m<1000?Math.round(m)+' m':m<10000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m/1000)+' km'};
 const mpp=c=>40075016*Math.cos(MP[c][0]*Math.PI/180)/sc(c);
 const box=(pts,pad,ar)=>{const x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);let a=Math.min(...x)-pad,b=Math.min(...y)-pad,w=Math.max(...x)+pad-a,h=Math.max(...y)+pad-b;
  if(w/h<ar){const n=h*ar;a-=(n-w)/2;w=n}else{const n=w/ar;b-=(n-h)/2;h=n}
@@ -44,7 +47,7 @@ function text(){const s=w.st[k],c=g(),stop=ph==='stop',fin=ph==='fin',p=PH[PT[s[
  $('wgo').textContent=fin?'Recommencer':mode==='sim'?(paused?'Reprendre':'Pause'):stop?(k+1<w.st.length?'Arrêt suivant':'Terminer'):'J’y suis';
  $('wre').disabled=fin;$('wbk').disabled=!k&&!fin}
 function draw(){mapv();text()}
-function toward(){ph='walk';paused=false;clearInterval(tm);const s=w.st[k],a=pos||w.p[0];if(!pos)pos=a.slice();draw();$('wmid').scrollTop=0;
+function toward(){ph='walk';paused=false;clearInterval(tm);const s=w.st[k],a=pos||w.p[0];if(!pos&&mode!=='gps')pos=a.slice();draw();$('wmid').scrollTop=0;
  for(const f of [son(cue(w.st[Math.min(k+1,w.st.length-1)])),son(g()),`p/${PT[s[2]]}.jpg`])load(f);
  voice([cue(s)],()=>{if(mode==='sim')glide(route(a,s))});if(mode==='gps')near()}
 function glide(r){let L=0;for(let i=1;i<r.length;i++)L+=D2(r[i-1],r[i]);const T=Math.max(1800,Math.min(7000,L*22)),st=60;let e=0;clearInterval(tm);
@@ -54,15 +57,15 @@ function arrive(){if(ph==='stop')return;ph='stop';clearInterval(tm);if(mode!=='g
 function next(){clearInterval(tm);if(k+1<w.st.length){k++;toward()}else{ph='fin';draw();voice([FIN])}}
 function near(){if(mode!=='gps'||ph!=='walk'||!w.fix)return;const m=metres();msg(`GPS actif : arrêt à ${m} m`);if(m<=(w.bateau?140:30))arrive()}
 function setMode(m){mode=m;$('wmode').value=m;if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}w.fix=false;
- if(m==='gps'){msg('Recherche de votre position…');watch=navigator.geolocation.watchPosition(p=>{const q=toPx(w.c,p.coords.latitude,p.coords.longitude);if(q[0]<0||q[1]<0||q[0]>1351||q[1]>892){msg('Vous êtes hors de cette carte. Simulez, ou avancez avec « J’y suis ».');return}pos=q;w.fix=true;if(ph==='walk'){mapv();near()}else dot()},e=>{msg(e.code===1?'Localisation refusée dans les réglages du téléphone.':'Position introuvable pour le moment.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}}
+ if(m==='gps'){pos=null;msg('Recherche de votre position…');watch=navigator.geolocation.watchPosition(p=>{const q=toPx(w.c,p.coords.latitude,p.coords.longitude);if(q[0]<0||q[1]<0||q[0]>1351||q[1]>892){w.fix=false;if(pos){pos=null;mapv()}msg(`GPS actif : vous êtes à ${loin(p.coords)} de cet arrêt, hors de la carte.`);return}pos=q;w.fix=true;if(ph==='walk'){mapv();near()}else dot()},e=>{msg(e.code===1?'Localisation refusée dans les réglages du téléphone.':'Position introuvable pour le moment.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}}
 function open(x,m){o=x;w=x.w2;k=0;w.at=0;pos=null;full=false;$('wfull').textContent='Tout le trajet';$('wbig').hidden=true;$('wdlg').showModal();document.body.style.overflow='hidden';w.st.forEach(s=>load(`p/${PT[s[2]]}.jpg`));o.g.forEach(c=>load(son(c)));w.st.forEach(s=>load(son(cue(s))));load(son(ICI));load(son(FIN));setMode(m);toward()}
 function close(){quiet();clearInterval(tm);if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}document.body.style.overflow='';$('wdlg').close()}
 $('wx').onclick=close;$('wdlg').addEventListener('cancel',e=>{e.preventDefault();close()});
 $('wgo').onclick=()=>{if(ph==='fin'){k=0;w.at=0;pos=null;toward()}else if(mode==='sim'){paused=!paused;if(paused)snd.pause();else if(snd.src&&!snd.ended)snd.play().catch(()=>{});else if(ph==='stop')next();text()}else if(ph==='walk')arrive();else next()};
 $('wre').onclick=()=>{paused=false;clearInterval(tm);if(ph==='stop'){ph='walk';arrive()}else toward()};
-$('wbk').onclick=()=>{if(ph!=='fin')k=Math.max(0,k-1);w.at=0;pos=[w.st[Math.max(0,k-1)][0],w.st[Math.max(0,k-1)][1]];toward()};
+$('wbk').onclick=()=>{if(ph!=='fin')k=Math.max(0,k-1);w.at=0;if(mode!=='gps')pos=[w.st[Math.max(0,k-1)][0],w.st[Math.max(0,k-1)][1]];toward()};
 $('wfull').onclick=()=>{full=!full;$('wfull').textContent=full?'Me suivre':'Tout le trajet';mapv()};
-$('wmode').onchange=e=>{setMode(e.target.value);if(ph==='walk')toward();else text()};
+$('wmode').onchange=e=>{setMode(e.target.value);if(ph==='walk')toward();else{if(mode!=='gps')pos=[w.st[k][0],w.st[k][1]];draw()}};
 $('wph').onclick=()=>{$('wbig').innerHTML=$('wph').innerHTML;$('wbig').hidden=false};$('wbig').onclick=()=>{$('wbig').hidden=true};
 $('wmap').onclick=e=>{const s=e.target.closest('[data-s]');if(s){k=+s.dataset.s;w.at=0;toward()}};
 return {card,open,load,src}})();
