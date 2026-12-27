@@ -17,7 +17,12 @@ const box=(pts,pad,ar)=>{const x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);let a=Math.
  a=Math.max(0,Math.min(1351-w,a));b=Math.max(0,Math.min(892-h,b));return [a,b,w,h]};
 const all=w=>w.p.concat(w.st.map(s=>[s[0],s[1]]));
 function svg(w,vb,at,done){const u=vb[2]/(innerWidth<700?390:640),r=13*u;
- return `<svg viewBox="${vb.map(n=>n.toFixed(1)).join(' ')}" role="img" aria-label="Plan de la balade"><image href="${src(`m/${w.c}.jpg`)}" width="1351" height="892"/><polyline points="${w.p.map(p=>p.join()).join(' ')}" fill="none" stroke="#fff" stroke-width="${9*u}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${w.p.map(p=>p.join()).join(' ')}" fill="none" stroke="#b3123f" stroke-width="${5*u}" stroke-linejoin="round" stroke-linecap="round"/>${w.st.map((s,i)=>`<g data-s="${i}" style="cursor:pointer"><circle cx="${s[0]}" cy="${s[1]}" r="${i===at?r*1.35:r}" fill="${i<done?'#8a6a80':i===at?'#b3123f':'#4a1440'}" stroke="#fff" stroke-width="${2.5*u}"/><text x="${s[0]}" y="${s[1]}" dy=".36em" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-weight="700" font-size="${(i===at?17:14)*u}">${i+1}</text></g>`).join('')}<circle id="wdot" r="${8*u}" fill="#1a73e8" stroke="#fff" stroke-width="${3.5*u}" cx="-99" cy="-99"/></svg>`}
+ return `<svg viewBox="${vb.map(n=>n.toFixed(1)).join(' ')}" role="img" aria-label="Plan de la balade"><image href="${src(`m/${w.c}.jpg`)}" width="1351" height="892"/><polyline points="${w.p.map(p=>p.join()).join(' ')}" fill="none" stroke="#fff" stroke-width="${9*u}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${w.p.map(p=>p.join()).join(' ')}" fill="none" stroke="#b3123f" stroke-width="${5*u}" stroke-linejoin="round" stroke-linecap="round"/>${w.st.map((s,i)=>`<g data-s="${i}" style="cursor:pointer"><circle cx="${s[0]}" cy="${s[1]}" r="${i===at?r*1.35:r}" fill="${i<done?'#8a6a80':i===at?'#b3123f':'#4a1440'}" stroke="#fff" stroke-width="${2.5*u}"/><text x="${s[0]}" y="${s[1]}" dy=".36em" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-weight="700" font-size="${(i===at?17:14)*u}">${i+1}</text></g>`).join('')}<circle class="wdot" r="${8*u}" fill="#1a73e8" stroke="#fff" stroke-width="${3.5*u}" cx="-99" cy="-99"/></svg>`}
+/* circuit entier d'une balade dans un cadre de L sur H pixels : rien n'est coupé, quitte à dépasser un peu du plan */
+function circuit(w,L,H){const m=24,q=all(w),lim=[0,1].map(i=>[Math.min(...q.map(p=>p[i])),Math.max(...q.map(p=>p[i]))]),T=[L,H];
+ const e=Math.max(...lim.map(([a,b],i)=>Math.max((b-a)/(T[i]-2*m),(b-a+92)/T[i])));
+ const o=lim.map(([a,b],i)=>{const t=T[i]*e,n=[1351,892][i]-t,c=Math.max(Math.min(0,n),Math.min(Math.max(0,n),(a+b-t)/2));return Math.max(b+m*e-t,Math.min(a-m*e,c))});
+ return svg(w,[...o,L*e,H*e],-1,0)}
 const card=o=>o.w2?`<div class="mapcard">${svg(o.w2,box(all(o.w2),46,1.25),-1,0)}<button class="go" data-w="${o.i}">Démarrer la balade guidée, ${o.w2.st.length} arrêts</button><small class="dim">Fond de carte © contributeurs OpenStreetMap, ODbL</small></div>`:'';
 
 let o,w,k,ph,mode='pied',pos,tm=null,run=0,watch=null,full=false,paused=false;
@@ -39,7 +44,7 @@ function route(a,b){const s=[];for(let i=1;i<w.p.length;i++){const n=Math.max(1,
  w.at=t;return [a,...s.slice(from,t+1),b]}
 function mapv(){const vb=full?box(all(w),40,ar()):box([pos||w.st[k],w.st[k]],130*(w.bateau?.9:1),ar());$('wmap').innerHTML=svg(w,vb,k,ph==='fin'?99:k);dot()}
 const ar=()=>{const r=$('wmap').getBoundingClientRect();return r.width&&r.height?r.width/r.height:1.2};
-function dot(){const d=$('wmap').querySelector('#wdot');if(d&&pos){d.setAttribute('cx',pos[0]);d.setAttribute('cy',pos[1])}}
+function dot(){const d=$('wmap').querySelector('.wdot');if(d&&pos){d.setAttribute('cx',pos[0]);d.setAttribute('cy',pos[1])}}
 const metres=()=>Math.round(D2(pos,w.st[k])*mpp(w.c));
 let note='';
 function msg(m){note=m;const e=$('wnote');if(e)e.textContent=m}
@@ -77,4 +82,4 @@ $('wph').onclick=()=>{$('wbig').innerHTML=$('wph').innerHTML;$('wbig').hidden=fa
 $('wmap').onclick=e=>{const s=e.target.closest('[data-s]');if(s){k=+s.dataset.s;w.at=0;toward()}};
 /* point de départ d'une balade : latitude, longitude ; et l'inverse sur la carte d'une ville */
  const depart=w=>toGeo(w.c,...(w.bateau?w.p[0]:w.st[0]));
- return {card,open,close,load,src,depart,surCarte:toPx}})();
+ return {card,circuit,open,close,load,src,depart,surCarte:toPx}})();
