@@ -82,4 +82,15 @@ $('wph').onclick=()=>{$('wbig').innerHTML=$('wph').innerHTML;$('wbig').hidden=fa
 $('wmap').onclick=e=>{const s=e.target.closest('[data-s]');if(s){k=+s.dataset.s;w.at=0;toward()}};
 /* point de départ d'une balade : latitude, longitude ; et l'inverse sur la carte d'une ville */
  const depart=w=>toGeo(w.c,...(w.bateau?w.p[0]:w.st[0]));
- return {card,circuit,open,close,load,src,depart,surCarte:toPx}})();
+ /* distance et durée estimée d'une balade, en toutes lettres.
+    Distance : le tracé, plus les arrêts situés après sa fin (à vol d'oiseau, majorés de 25 % pour les détours).
+    Durée : marche à 4 km/h, commentaires (la voix dit 14,2 caractères par seconde) et une minute par arrêt pour regarder.
+    En bateau, seule la distance est donnée : la durée dépend de la croisière. */
+ function mesure({w2:w,g}){const long=l=>l.slice(1).reduce((s,b,i)=>s+D2(l[i],b),0);
+  const ecart=s=>Math.min(...w.p.slice(1).map((b,i)=>{const a=w.p[i],x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((s[0]-a[0])*x+(s[1]-a[1])*y)/(x*x+y*y||1)));return D2([a[0]+t*x,a[1]+t*y],s)}));
+  const hors=w.st.filter(s=>ecart(s)*mpp(w.c)>100),m=(long(w.p)+1.25*long([w.p.at(-1),...hors]))*mpp(w.c);
+  const d=m<975?Math.max(50,Math.round(m/50)*50)+' m':(Math.round(m/100)/10+'').replace('.',',')+' km';
+  if(w.bateau)return d+' en bateau';
+  const lu=w.st.reduce((s,a)=>s+(g.find(x=>x[0]===a[2])?.[1].length||0),0),n=Math.max(5,Math.round((m/4000*60+lu/14.2/60+w.st.length)/5)*5);
+  return `${d} · env. ${n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+String(n%60).padStart(2,'0'):'')}`}
+ return {card,circuit,mesure,open,close,load,src,depart,surCarte:toPx}})();
