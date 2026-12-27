@@ -55,7 +55,8 @@ function text(){const s=w.st[k],c=g(),stop=ph==='stop',fin=ph==='fin',p=PH[PT[s[
  if(!fin)msg(mode==='sim'?'':mode==='pied'?(stop?'':'Touchez « J’y suis » en arrivant.'):note);
  $('wscr').classList.toggle('noph',!p);$('wph').innerHTML=p?`<img data-f="${f}" class="${p[2]>p[3]*1.15?'pay':''}" src="${src(f)}" alt="${p[0]}">`:'';
  $('wh').innerHTML=`<h2>${s[2]}</h2><span>Texte plus bas ↓</span>`;
- $('wtx').innerHTML=`<p>${c[1]}</p>${p?`<p class="dim">Photo : ${p[0]}. <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[1])}">Crédit</a></p>`:''}<p class="dim">Carte © contributeurs OpenStreetMap</p>`;
+ const v=w.rue&&w.rue[s[2]],vue=v?`<p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${v[0]},${v[1]}&heading=${v[2]}">Voir la façade dans Street View</a></p>`:'';
+ $('wtx').innerHTML=`<p>${c[1]}</p>${vue}${p?`<p class="dim">Photo : ${p[0]}. <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[1])}">Crédit</a></p>`:''}<p class="dim">Carte © contributeurs OpenStreetMap</p>`;
  $('wgo').textContent=fin?'Recommencer':mode==='sim'?(paused?'Reprendre':'Pause'):stop?(k+1<w.st.length?'Arrêt suivant':'Terminer'):'J’y suis';
  $('wre').disabled=fin;$('wbk').disabled=!k&&!fin}
 function draw(){mapv();text()}
