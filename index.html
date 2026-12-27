@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Balades dans Paris</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f1c);--ink:light-dark(#2a1026,#fbeef2);--soft:light-dark(#6d5068,#cdb0c4);--wash:light-dark(#fbeaee,#331a30);--line:light-dark(#ecd3dc,#513048);--plum:#4a1440;--act:light-dark(#b3123f,#ff8fa8);--onact:light-dark(#fff,#2a1026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:30px}h3{font-size:21px}p{margin:0}
+main{max-width:760px;margin:auto;padding:0 18px}
+button,.btn{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.go{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+a{color:var(--act)}[hidden]{display:none!important}
+.m{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:15px;font-weight:700;font-size:15px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{padding:0}.dim{color:var(--soft)}header{background:var(--plum);color:#fff;padding:26px 18px}header>*{max-width:724px;margin-inline:auto}header p{margin-top:8px}main article{padding-top:26px}.mapcard{margin:10px 0 0}</style><link rel="stylesheet" href="walk.css"></head><body><header><h1 style="font-size:34px">Balades dans Paris</h1><p>Choisissez une balade. Avec « Ma position », le guide parle quand vous arrivez à chaque arrêt.</p></header><main id="l"></main><dialog id="wdlg" aria-label="Balade guidée"><div id="wtop"><b id="wt"></b><button id="wfull">Tout voir</button><button id="wx">Quitter</button></div><div id="wmap"></div><div id="wb"></div><div id="wfoot"><div id="wmsg" aria-live="polite"></div><div class="wr"><button id="wbk">Précédent</button><button id="wgo" class="go"></button><button id="wre">Réécouter</button></div><div id="wmode"><button data-m="gps">Ma position</button><button data-m="pied">Je marche</button><button data-m="sim">Simulation</button></div></div></dialog>
+<p class="dim" style="max-width:724px;margin:28px auto;padding:0 18px;font-size:14px">JBM · Famars (59). Cartes © contributeurs OpenStreetMap (ODbL). Photos Wikimedia Commons. Voix Piper, corpus SIWIS (CC BY 4.0).</p><script src="data.js"></script><script src="walk.js"></script><script>document.getElementById('l').innerHTML=S.map(o=>'<article><h2>'+o.t+'</h2>'+WALK.card(o)+'</article>').join('');document.getElementById('l').onclick=e=>{const b=e.target.closest('[data-w]');if(b)WALK.open(S[+b.dataset.w],navigator.geolocation?'gps':'pied')}</script></body></html>

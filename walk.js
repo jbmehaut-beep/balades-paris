@@ -1,0 +1,62 @@
+/* Balade commentée : carte, position (GPS, simulée ou à la main), arrêts annoncés par la voix */
+const WALK=(()=>{
+const $=i=>document.getElementById(i),K=256*2**17*.9,snd=new Audio(),mem={};
+const src=f=>typeof PK!=='undefined'?PK.src(f):mem[f]||f;
+async function load(f){if(typeof PK!=='undefined')return PK.get(f);if(mem[f])return;try{const r=await fetch(f);if(r.ok)mem[f]=URL.createObjectURL(await r.blob())}catch{}}
+/* pixels de la carte -> latitude, longitude, et retour */
+const my=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360));
+const sc=c=>256*2**MP[c][2]*.9;
+const toPx=(c,la,lo)=>[675.5+(lo-MP[c][1])/360*sc(c),446-(my(la)-my(MP[c][0]))/(2*Math.PI)*sc(c)];
+const mpp=c=>40075016*Math.cos(MP[c][0]*Math.PI/180)/sc(c);
+const box=(pts,pad,ar)=>{const x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);let a=Math.min(...x)-pad,b=Math.min(...y)-pad,w=Math.max(...x)+pad-a,h=Math.max(...y)+pad-b;
+ if(w/h<ar){const n=h*ar;a-=(n-w)/2;w=n}else{const n=w/ar;b-=(n-h)/2;h=n}
+ const k=Math.min(1,1351/w,892/h);if(k<1){a+=w*(1-k)/2;b+=h*(1-k)/2;w*=k;h*=k}
+ a=Math.max(0,Math.min(1351-w,a));b=Math.max(0,Math.min(892-h,b));return [a,b,w,h]};
+const all=w=>w.p.concat(w.st.map(s=>[s[0],s[1]]));
+function svg(w,vb,at,done){const u=vb[2]/(innerWidth<700?390:640),r=13*u;
+ return `<svg viewBox="${vb.map(n=>n.toFixed(1)).join(' ')}" role="img" aria-label="Plan de la balade"><image href="${src(`m/${w.c}.jpg`)}" width="1351" height="892"/><polyline points="${w.p.map(p=>p.join()).join(' ')}" fill="none" stroke="#fff" stroke-width="${9*u}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${w.p.map(p=>p.join()).join(' ')}" fill="none" stroke="#b3123f" stroke-width="${5*u}" stroke-linejoin="round" stroke-linecap="round"/>${w.st.map((s,i)=>`<g data-s="${i}" style="cursor:pointer"><circle cx="${s[0]}" cy="${s[1]}" r="${i===at?r*1.35:r}" fill="${i<done?'#8a6a80':i===at?'#b3123f':'#4a1440'}" stroke="#fff" stroke-width="${2.5*u}"/><text x="${s[0]}" y="${s[1]}" dy=".36em" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-weight="700" font-size="${(i===at?17:14)*u}">${i+1}</text></g>`).join('')}<circle id="wdot" r="${8*u}" fill="#1a73e8" stroke="#fff" stroke-width="${3.5*u}" cx="-99" cy="-99"/></svg>`}
+const card=o=>o.w2?`<div class="mapcard">${svg(o.w2,box(all(o.w2),46,1.25),-1,0)}<button class="go" data-w="${o.i}">Démarrer la balade guidée, ${o.w2.st.length} arrêts</button><small class="dim">Fond de carte © contributeurs OpenStreetMap, ODbL</small></div>`:'';
+
+let o,w,k,ph,mode='pied',pos,tm=null,run=0,watch=null,full=false,paused=false;
+const g=()=>o.g.find(x=>x[0]===w.st[k][2]);
+function voice(list,end){const me=++run;let i=0;const nx=async()=>{if(me!==run)return;if(i>=list.length)return end&&end();const f=son(list[i++]);if(src(f)===f){await load(f);if(me!==run)return}snd.src=src(f);snd.play().catch(e=>{if(me!==run||e.name==='AbortError')return;$('wmsg').textContent='Le son n’a pas démarré. Touchez « Réécouter ».'})};snd.onended=nx;nx()}
+function quiet(){run++;snd.pause()}
+/* tracé jusqu'à l'arrêt suivant */
+const D2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function route(a,b){const s=[];for(let i=1;i<w.p.length;i++){const n=Math.max(1,Math.ceil(D2(w.p[i-1],w.p[i])/3));for(let j=0;j<n;j++)s.push([0,1].map(q=>w.p[i-1][q]+(w.p[i][q]-w.p[i-1][q])*j/n))}s.push(w.p.at(-1));
+ const from=w.at||0;let t=-1;for(let i=from;i<s.length;i++)if(D2(s[i],b)<14){t=i;while(t+1<s.length&&D2(s[t+1],b)<D2(s[t],b))t++;break}
+ if(t<0){let m=1e9;for(let i=from;i<s.length;i++){const d=D2(s[i],b);if(d<m){m=d;t=i}}}
+ w.at=t;return [a,...s.slice(from,t+1),b]}
+function mapv(){const vb=full?box(all(w),40,ar()):box([pos||w.st[k],w.st[k]],130*(w.bateau?.9:1),ar());$('wmap').innerHTML=svg(w,vb,k,ph==='fin'?99:k);dot()}
+const ar=()=>{const r=$('wmap').getBoundingClientRect();return r.width&&r.height?r.width/r.height:1.2};
+function dot(){const d=$('wmap').querySelector('#wdot');if(d&&pos){d.setAttribute('cx',pos[0]);d.setAttribute('cy',pos[1])}}
+const metres=()=>Math.round(D2(pos,w.st[k])*mpp(w.c));
+function text(){const s=w.st[k],c=g(),stop=ph==='stop';
+ $('wt').textContent=ph==='fin'?'Balade terminée':stop?`Arrêt ${k+1} sur ${w.st.length}`:`Vers l’arrêt ${k+1} sur ${w.st.length}`;
+ $('wb').innerHTML=ph==='fin'?`<p>C’était le dernier arrêt de cette balade. Vous pouvez reprendre votre route.</p>`:
+ `<p class="cue ${stop?'here':''}"><b>${stop?'Arrêtez-vous ici':'Marchez jusqu’à'}</b><span>${s[3][0].toUpperCase()+s[3].slice(1)}.</span></p><h2>${s[2]}</h2>${photo(s[2],src)}<p>${c[1]}</p>`;
+ $('wgo').textContent=ph==='fin'?'Recommencer':mode==='sim'?(paused?'Reprendre':'Pause'):stop?(k+1<w.st.length?'Arrêt suivant':'Terminer'):'J’y suis';
+ $('wre').hidden=ph==='fin';$('wbk').disabled=!k&&ph!=='fin';
+ $('wmsg').textContent=mode==='sim'?'Position simulée':mode==='pied'?(stop?'':'Touchez « J’y suis » en arrivant.'):$('wmsg').textContent}
+function draw(){mapv();text()}
+function toward(){ph='walk';paused=false;clearInterval(tm);const s=w.st[k],a=pos||w.p[0];if(!pos)pos=a.slice();draw();$('wb').scrollTop=0;
+ for(const f of [son(cue(w.st[Math.min(k+1,w.st.length-1)])),son(g()),`p/${PT[s[2]]}.jpg`])load(f);
+ voice([cue(s)],()=>{if(mode==='sim')glide(route(a,s))});if(mode==='gps')near()}
+function glide(r){let L=0;for(let i=1;i<r.length;i++)L+=D2(r[i-1],r[i]);const T=Math.max(1800,Math.min(7000,L*22)),st=60;let e=0;clearInterval(tm);
+ tm=setInterval(()=>{if(paused)return;e+=st;let d=L*Math.min(1,e/T),i=1;while(i<r.length-1&&d>D2(r[i-1],r[i]))d-=D2(r[i-1],r[i++]);const n=D2(r[i-1],r[i])||1,q=Math.min(1,d/n);pos=[0,1].map(z=>r[i-1][z]+(r[i][z]-r[i-1][z])*q);dot();if(e>=T){clearInterval(tm);arrive()}},st)}
+function arrive(){if(ph==='stop')return;ph='stop';clearInterval(tm);if(mode!=='gps')pos=[w.st[k][0],w.st[k][1]];try{navigator.vibrate?.([200,100,200])}catch{}draw();$('wb').scrollTop=0;
+ voice([ICI,g()],()=>{if(mode==='sim')tm=setTimeout(()=>{if(!paused)next()},1400);else if(mode==='gps')next()})}
+function next(){clearInterval(tm);if(k+1<w.st.length){k++;toward()}else{ph='fin';draw();voice([FIN])}}
+function near(){if(mode!=='gps'||ph!=='walk'||!w.fix)return;const m=metres();$('wmsg').textContent=`GPS actif : arrêt à ${m} m`;if(m<=(w.bateau?140:30))arrive()}
+function setMode(m){mode=m;document.querySelectorAll('#wmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}w.fix=false;
+ if(m==='gps'){$('wmsg').textContent='Recherche de votre position…';watch=navigator.geolocation.watchPosition(p=>{const q=toPx(w.c,p.coords.latitude,p.coords.longitude);if(q[0]<0||q[1]<0||q[0]>1351||q[1]>892){$('wmsg').textContent='Vous êtes hors de cette carte. Simulez, ou avancez avec « J’y suis ».';return}pos=q;w.fix=true;if(ph==='walk'){mapv();near()}else dot()},e=>{$('wmsg').textContent=e.code===1?'Localisation refusée dans les réglages du téléphone.':'Position introuvable pour le moment.'},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}}
+function open(x,m){o=x;w=x.w2;k=0;w.at=0;pos=null;full=false;$('wdlg').showModal();document.body.style.overflow='hidden';w.st.forEach(s=>load(`p/${PT[s[2]]}.jpg`));o.g.forEach(c=>load(son(c)));w.st.forEach(s=>load(son(cue(s))));load(son(ICI));load(son(FIN));setMode(m);toward()}
+function close(){quiet();clearInterval(tm);if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}document.body.style.overflow='';$('wdlg').close()}
+$('wx').onclick=close;$('wdlg').addEventListener('cancel',e=>{e.preventDefault();close()});
+$('wgo').onclick=()=>{if(ph==='fin'){k=0;w.at=0;pos=null;toward()}else if(mode==='sim'){paused=!paused;if(paused)snd.pause();else if(snd.src&&!snd.ended)snd.play().catch(()=>{});else if(ph==='stop')next();text()}else if(ph==='walk')arrive();else next()};
+$('wre').onclick=()=>{paused=false;clearInterval(tm);if(ph==='stop'){ph='walk';arrive()}else toward()};
+$('wbk').onclick=()=>{if(ph!=='fin')k=Math.max(0,k-1);w.at=0;pos=[w.st[Math.max(0,k-1)][0],w.st[Math.max(0,k-1)][1]];toward()};
+$('wfull').onclick=()=>{full=!full;$('wfull').textContent=full?'Me suivre':'Tout voir';mapv()};
+$('wmode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;const m=b.dataset.m;setMode(m);if(ph==='walk')toward();else text()};
+$('wmap').onclick=e=>{const s=e.target.closest('[data-s]');if(s){k=+s.dataset.s;w.at=0;toward()}};
+return {card,open,load,src}})();
