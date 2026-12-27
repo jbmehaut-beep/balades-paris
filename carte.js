@@ -2,7 +2,7 @@
    L : [{i,t,w,gr,q}], G : [[clé, nom, couleur]] ; renvoie la fonction qui affiche la carte */
 const CARTE=(el,L,G,o)=>{
  const col=Object.fromEntries(G.map(g=>[g[0],g[2]]));let gr=null,sel=null;
- L.forEach((b,n)=>{b.n=n+1;b.geo=WALK.depart(b.w);b.xy=WALK.surParis(b.geo);b.f=`p/${PT[b.w.st[Math.min(1,b.w.st.length-1)][2]]}.jpg`;
+ L.forEach((b,n)=>{b.n=n+1;b.geo=WALK.depart(b.w);b.xy=WALK.surParis(b.geo);b.f=`p/${b.w.v||PT[b.w.st[Math.min(1,b.w.st.length-1)][2]]}.jpg`;
   b.d=b.w.bateau?'le port de la Bourdonnais, au pied de la tour Eiffel':b.w.st[0][3];b.k=b.w.st.length+' arrêts'});
  el.innerHTML='<div class="cch"></div><div id="cmap"></div><div id="csel" aria-live="polite"></div><div id="clis"></div>';
  const [ch,map,card,lis]=el.children,vus=()=>L.filter(b=>gr===null||b.gr===gr);

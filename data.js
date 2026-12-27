@@ -1,4 +1,4 @@
-const MP={"P":[48.87,2.3205,14],"A":[48.885313,2.3125,17],"B":[48.8738,2.329,17],"C":[48.8695,2.3405,17],"C2":[48.8697,2.3545,17],"D":[48.85419,2.350285,17],"E":[48.8757,2.2965,17],"F":[48.8572,2.2985,17],"F2":[48.856,2.289,17],"F3":[48.859,2.293,17],"G":[48.8815,2.3085,17],"H":[48.8585,2.3245,15]};
+const MP={"I":[48.8712,2.31,17],"P":[48.87,2.3205,14],"A":[48.885313,2.3125,17],"B":[48.8738,2.329,17],"C":[48.8695,2.3405,17],"C2":[48.8697,2.3545,17],"D":[48.85419,2.350285,17],"E":[48.8757,2.2965,17],"F":[48.8572,2.2985,17],"F2":[48.856,2.289,17],"F3":[48.859,2.293,17],"G":[48.8815,2.3085,17],"H":[48.8585,2.3245,15]};
 const S=[
  {
   "i": 0,
@@ -883,6 +883,134 @@ const S=[
  },
  {
   "i": 11,
+  "t": "Champs-Élysées, face à l’Arc",
+  "g": [
+   [
+    "Le ministre de Miromesnil",
+    "La station porte le nom du marquis de Miromesnil, garde des Sceaux de Louis XVI. Il était en poste en 1780, quand le roi abolit la question préparatoire, c’est-à-dire la torture infligée aux accusés pour leur arracher des aveux. Un nom de métro qui mérite un petit salut."
+   ],
+   [
+    "L’avenue des galeries",
+    "Vous voici avenue Matignon. Ne cherchez pas le Premier ministre : l’hôtel de Matignon est de l’autre côté de la Seine. Ici, on vend des tableaux. Les galeries se touchent, et la maison Christie’s est au numéro 9. Tout en bas, au numéro 3, le poète allemand Henri Heine est mort en 1856."
+   ],
+   [
+    "Des fontaines de cristal",
+    "Autour du rond-point, six bassins du dix-neuvième siècle étaient à sec depuis vingt ans. En 2019, deux frères designers, Ronan et Erwan Bouroullec, y ont dressé ces grands mâts de bronze, hauts de treize mètres. L’eau redescend dans des tubes de cristal. C’est ici que les jardins s’arrêtent et que l’avenue commence à monter vers l’Arc."
+   ],
+   [
+    "Le Colisée de Paris",
+    "La rue du Colisée ne doit rien aux gladiateurs. En 1771, on ouvrit ici un immense palais des fêtes, avec salles de danse, spectacles et feux d’artifice. Les frais furent énormes, les recettes beaucoup moins. En 1780, tout était fini. Mais on vient toujours faire la fête au même endroit."
+   ],
+   [
+    "Face à l’Arc",
+    "Vous êtes à peu près au milieu des Champs-Élysées. L’avenue mesure près de deux kilomètres, et elle monte jusqu’à l’Arc de Triomphe : c’est ce qui le rend si visible. Si la chaussée est piétonne, mettez-vous bien au centre, loin des arbres. Repérez aussi une rue de côté pour repartir. Et maintenant, levez les yeux."
+   ]
+  ],
+  "w2": {
+   "c": "I",
+   "v": "champs",
+   "p": [
+    [
+     1052,
+     158
+    ],
+    [
+     1062,
+     230
+    ],
+    [
+     1076,
+     297
+    ],
+    [
+     1050,
+     345
+    ],
+    [
+     1027,
+     398
+    ],
+    [
+     1000,
+     450
+    ],
+    [
+     965,
+     530
+    ],
+    [
+     935,
+     590
+    ],
+    [
+     880,
+     628
+    ],
+    [
+     820,
+     655
+    ],
+    [
+     735,
+     712
+    ],
+    [
+     690,
+     735
+    ],
+    [
+     600,
+     710
+    ],
+    [
+     500,
+     660
+    ],
+    [
+     395,
+     607
+    ],
+    [
+     290,
+     553
+    ]
+   ],
+   "st": [
+    [
+     1054,
+     165,
+     "Le ministre de Miromesnil",
+     "la sortie du métro Miromesnil"
+    ],
+    [
+     1000,
+     450,
+     "L’avenue des galeries",
+     "l’avenue Matignon, après le faubourg Saint-Honoré"
+    ],
+    [
+     735,
+     712,
+     "Des fontaines de cristal",
+     "le rond-point des Champs-Élysées, au bout de l’avenue Matignon"
+    ],
+    [
+     395,
+     607,
+     "Le Colisée de Paris",
+     "les Champs-Élysées, au croisement de la rue du Colisée"
+    ],
+    [
+     290,
+     553,
+     "Face à l’Arc",
+     "le milieu de l’avenue, à hauteur de la rue La Boétie"
+    ]
+   ]
+  }
+ },
+ {
+  "i": 12,
   "t": "Des Ternes à l’Étoile",
   "g": [
    [
@@ -955,8 +1083,8 @@ const S=[
   }
  },
  {
-  "i": 12,
-  "t": "École militaire et Champ-de-Mars",
+  "i": 13,
+  "t": "Vers la tour Eiffel, par le Champ-de-Mars",
   "g": [
    [
     "L’école du cadet Bonaparte",
@@ -981,6 +1109,7 @@ const S=[
   ],
   "w2": {
    "c": "F",
+   "v": "champ",
    "p": [
     [
      1310,
@@ -1030,8 +1159,8 @@ const S=[
   }
  },
  {
-  "i": 13,
-  "t": "Au pied de la tour Eiffel",
+  "i": 14,
+  "t": "Tour Eiffel et pont d’Iéna",
   "g": [
    [
     "Le pont qui a failli sauter",
@@ -1048,6 +1177,7 @@ const S=[
   ],
   "w2": {
    "c": "F3",
+   "v": "eiffel",
    "p": [
     [
      800,
@@ -1093,8 +1223,8 @@ const S=[
   }
  },
  {
-  "i": 14,
-  "t": "La Seine en bateau",
+  "i": 15,
+  "t": "Bateau-mouche sur la Seine",
   "g": [
    [
     "Au départ, un mur qui pousse",
@@ -1139,6 +1269,7 @@ const S=[
   ],
   "w2": {
    "c": "H",
+   "v": "bleue",
    "bateau": 1,
    "p": [
     [
@@ -1259,7 +1390,7 @@ const S=[
   }
  },
  {
-  "i": 15,
+  "i": 16,
   "t": "Quai de Grenelle et Bir-Hakeim",
   "g": [
    [
@@ -1312,7 +1443,7 @@ const S=[
   }
  },
  {
-  "i": 16,
+  "i": 17,
   "t": "De la place Catroux au parc Monceau",
   "g": [
    [
@@ -1383,7 +1514,7 @@ const S=[
   }
  },
  {
-  "i": 17,
+  "i": 18,
   "t": "Parc Monceau",
   "g": [
    [
@@ -1510,7 +1641,7 @@ const S=[
   }
  },
  {
-  "i": 18,
+  "i": 19,
   "t": "De Monceau à la rue de Lévis",
   "g": [
    [
@@ -1573,6 +1704,6 @@ const S=[
 ];
 const son=g=>{let h=5381;for(const c of g[0]+'|'+g[1])h=(h*33+c.codePointAt(0))>>>0;return `a/${h.toString(36)}.mp3`};
 const cue=s=>['Prochain arrêt',s[3]];const ICI=['Ici','Vous y êtes. Arrêtez-vous un instant et regardez.'],FIN=['Fin','C’était le dernier arrêt de cette balade. Vous pouvez reprendre votre route.'];
-const PT={"À la sortie de Saint-Lazare":"lazare","La gare de Monet":"monetgare","Le passage du Havre et le lycée":"condorcet","Le boulevard des vitrines":"printemps","Levez les yeux":"coupole","L’anecdote du toit":"balcons","Le dos de l’Opéra":"opera","Le théâtre d’Offenbach":"varietes","Le temple de l’argent":"bourse","La maison des livres":"ovale","Regardez où vous marchez":"vivienne","Les symboles cachés":"vivienne","Le libraire et le bagnard":"vidocq","À deux pas, si vous avez dix minutes":"victoires","Le doyen des passages":"panoramas","Les vieilles enseignes":"panoramas","La lumière et Nana":"nana","Le voisin d’en face":"jouffroyp","La rue où mourut Molière":"moliere","Un boulevard sur un rempart":"pissarro","Deux arcs avant l’Arc":"stdenis","Une avenue pour une gare":"strasbourg","Place du Châtelet":"palmier","La tour sans église":"stjacques","Sur le Pont au Change":"horloge","La Sainte-Chapelle":"chapelle","L’Hôtel-Dieu":"hoteldieu","Charlemagne à cheval":"charlemagne","Quasimodo a sauvé Notre-Dame":"ndame","Le point zéro":"zero","Les rois décapités":"rois","Gargouilles ou chimères ?":"stryge","Le portail du Jugement dernier":"tympan","La flèche et son coq":"fleche","Héloïse et Abélard":"cloitre","Retournez-vous":"cloitre","Sur le pont":"pontstlouis","L’île aux vaches":"orleans","Regardez les portes":"ruestlouis","Les dragons du numéro 51":"chenizot","Les voisins célèbres":"berthillon","L’horloge suspendue":"horlogeile","L’atelier de Camille":"bourbon","Du milieu du pont":"lphilippe","La maison Couperin":"gervais","L’Hôtel de Ville":"hdv","La place de Grève":"greve","La place aux fleurs":"ternes","La salle Wagram":"wagram","L’Arc de Triomphe":"arc","Douze avenues":"rude","L’école du cadet Bonaparte":"ecolemil","Le maréchal et le Zouave":"bosquet","La rue Cler, tout près":"cler","La tour, de plus en plus près":"champ","Le patron est là":"buste","Vers le Trocadéro":"chaillot","Vers le Champ-de-Mars":"champ","Le pont qui a failli sauter":"iena","Le palais d’en face":"chaillot","L’heure bleue":"bleue","Au départ, un mur qui pousse":"branly","Pont de l’Alma":"zouave","La flamme de l’Alma":"flamme","Pont Alexandre III":"alex3","Pont de la Concorde":"concorde","Orsay face au Louvre":"orsay","Pont des Arts et Institut":"arts","Le square du Vert-Galant":"vertgalant","Pont Neuf":"neuf","Conciergerie et Notre-Dame":"horloge","Une place pour se souvenir":"veldhiv","Le viaduc de Passy":"birhakeim","La place des trois Dumas":"dumas","Un château de brique":"gaillard","La rotonde des impôts":"rotonde","Le jardin des illusions":"pyramide","Le rescapé de l’Hôtel de Ville":"hdv","La Naumachie":"naumachie","Les riches voisins":"camondo","Tombé du ciel":"garnerin","Le motif de Monet":"monetparc","Chopin et ses voisins":"chopin","Vous marchez sur un mur":"rotonde2","L’art de choisir":"galette"};
-const PH={"lazare":["La gare Saint-Lazare","Gare_de_Paris-Saint-Lazare_001.jpg",445,306],"monetgare":["La Gare Saint-Lazare, Claude Monet, 1877","La_Gare_Saint-Lazare_-_Claude_Monet.jpg",444,329],"condorcet":["Le lycée Condorcet","Façade_du_lycée_Condorcet,_Paris_12_mars_2014.jpg",441,294],"printemps":["Le Printemps Haussmann","Printemps_Haussmann.jpg",284,417],"coupole":["La coupole et le sapin, un Noël précédent","Galerie_Lafayette_Haussmann_Dome.jpg",348,419],"balcons":["Les balcons des Galeries Lafayette","Interior_of_Galeries_Lafayette_Haussmann_Paris_001.JPG",284,430],"opera":["La façade principale, de l’autre côté","Paris_Palais_Garnier_2010-04-06_16.55.07.jpg",445,255],"varietes":["Le théâtre des Variétés","Théatre_des_variétés.JPG",446,334],"bourse":["Le palais Brongniart","Palais_Brongniart_Facade.jpg",441,296],"ovale":["La salle ovale de la Bibliothèque nationale","Bibliothèque_nationale_de_France,_site_Richelieu_(salle_ovale).jpg",443,344],"vivienne":["La galerie Vivienne et ses mosaïques","GalerieVivienne1.jpg",356,428],"vidocq":["Vidocq, par Achille Devéria","Achille_Devéria_-_Vidocq.jpg",400,424],"victoires":["La place des Victoires","Place_de_la_Victoire,_Paris_13_August_2016_001.jpg",445,293],"panoramas":["Le passage des Panoramas","P1020609_Paris_II_Passage_des_Panoramas_rwk.JPG",323,418],"nana":["Nana, Édouard Manet, 1877","Edouard_Manet_037.jpg",319,417],"jouffroyp":["Le passage Jouffroy","Passage_Jouffroy_1.jpg",242,419],"moliere":["La rue de Richelieu et la fontaine Molière","P1050077_Paris_Ier_place_Mireille_fontaine_Molière_rwk.JPG",445,403],"pissarro":["Boulevard Montmartre, Camille Pissarro, 1897","Camille_Pissarro_-_Boulevard_Montmartre,_Spring_-_Google_Art_Project.jpg",441,353],"stdenis":["La porte Saint-Denis","Porte_Saint_Denis_-_Paris_X_(FR75)_-_2023-06-14_-_2.jpg",445,406],"strasbourg":["Le boulevard de Strasbourg","Boulevard_Strasbourg_-_Paris_X_(FR75)_-_2021-06-23_-_1.jpg",447,332],"palmier":["La fontaine du Palmier","Fontaine_du_Palmier_(35525924524).jpg",275,424],"stjacques":["La tour Saint-Jacques","Tour_Saint-Jacques_2008.jpg",259,425],"horloge":["La tour de l’Horloge, à la Conciergerie","P1160444_Paris_Ier_conciergerie_horloge_rwk.jpg",299,426],"chapelle":["La Sainte-Chapelle","Sainte-Chapelle_de_Paris_vue_du_Palais_de_justice.JPG",175,424],"hoteldieu":["L’entrée de l’Hôtel-Dieu","Fronton_de_l'Hôtel-Dieu.jpg",448,218],"charlemagne":["Charlemagne et ses leudes, en juillet 2026","Charlemagne_et_ses_leudes,_Parvis_Notre-Dame,_Paris,_July_2026.jpg",319,418],"ndame":["La façade, avant l’incendie de 2019","Notre-Dame_de_Paris_2013-07-24.jpg",314,418],"zero":["Le point zéro des routes de France","Point_Zéro_des_Routes_de_France_(1).JPG",442,333],"rois":["La galerie des rois","Galerie_des_rois,_Notre-Dame_Cathedral,_Paris_September_2013.jpg",284,425],"stryge":["La stryge, chimère de Viollet-le-Duc","Gárgola_de_Notre-Dame.jpg",445,334],"tympan":["Le tympan du Jugement dernier","Tympan_Portail_Jugement_Dernier_Cathédrale_Notre-Dame_Paris_1.jpg",443,296],"fleche":["La flèche, avant l’incendie","Flèche_Notre-Dame_de_Paris.jpg",282,417],"cloitre":["Le chevet et la rue du Cloître, avant l’incendie","P1060776_Paris_IV_rue_du_Cloitre-Notre-Dame_rwk.jpg",447,363],"pontstlouis":["Le pont Saint-Louis","France_Paris_Pont_Saint_Louis_01.JPG",441,201],"orleans":["Le quai d’Orléans","Île_Saint-Louis_-_Quai_d'Orléans_(Paris).jpg",445,331],"ruestlouis":["La rue Saint-Louis-en-l’Île","Rue_Saint_Louis_Île_-_Paris_IV_(FR75)_-_2021-06-05_-_2.jpg",446,334],"chenizot":["L’hôtel de Chenizot, au numéro 51","Hôtel_de_Chenizot,_janvier_2025_01.jpg",441,334],"berthillon":["Le glacier Berthillon","Paris_Berthillon,_12_July_2003.jpg",443,278],"horlogeile":["L’église et son horloge suspendue","Église_Saint-Louis-en-l'Île,_juin_2024_3.jpg",322,426],"bourbon":["Le quai de Bourbon","Quai_de_Bourbon_Paris_4e_001.JPG",441,298],"lphilippe":["Le pont Louis-Philippe, de nuit","Pont_Louis-Philippe_de_nuit_-_vue_aval.jpg",443,335],"gervais":["L’église Saint-Gervais","Facade_St-Gervais_St-Protais.jpg",324,416],"hdv":["L’Hôtel de Ville reconstruit","Hôtel_ville_façade_principale_Paris_11.jpg",441,192],"greve":["La place de l’Hôtel-de-Ville","CF6787_Paris_4e_place_Hotel_de_Ville_rwk.jpg",445,232],"ternes":["La place des Ternes","Paris_place_des_ternes.jpg",441,334],"wagram":["La salle Wagram, archives et affiche","Pub_tout_hist_wagram.jpg",431,424],"arc":["L’Arc de Triomphe","Arc_de_Triomphe_-_Août_2026.jpg",445,295],"rude":["Le Départ des volontaires, François Rude","Le_Départ_des_volontaires_de_1792_by_François_Rude,_Paris_14_June_2015.jpg",280,417],"ecolemil":["L’École militaire","Central_building_of_Ecole_Militaire_at_dusk,_Paris_7e_20140607_1.jpg",444,180],"bosquet":["L’avenue Bosquet","Avenue_Bosquet_Paris.jpg",436,425],"cler":["La rue Cler","P1200290_Paris_VII_rue_Cler_rwk.jpg",441,355],"champ":["Le Champ-de-Mars, vu de la tour","Champ_de_Mars_from_the_Eiffel_Tower_-_July_2006_edit.jpg",436,417],"buste":["Le buste de Gustave Eiffel, au pilier nord","Buste_Eiffel_pilier_nord.jpg",292,427],"iena":["La tour et un cavalier du pont d’Iéna","P1080965_France,_Paris,_la_tour_Eiffel_et_le_guerrier_grec_du_pont_d'Iéna_sur_la_rive_droite_de_la_Seine_(5629751898).jpg",444,249],"chaillot":["Le Trocadéro et le pont d’Iéna","Trocadero_2016_(4).jpg",441,338],"bleue":["La Seine et la tour à l’heure bleue","Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg",445,287],"branly":["Le musée du quai Branly","Musée_du_quai_Branly_-_20150801_16h07_(10629).jpg",284,426],"zouave":["Le Zouave du pont de l’Alma","Paris-zouave-pont-de-l-alma.jpg",208,425],"flamme":["La flamme de la Liberté","Paris_Flamme_de_la_Liberté_1.jpg",448,309],"alex3":["Le pont Alexandre III","Pont_Alexandre_III_from_pont_de_la_Concorde,_Paris_17_May_2012.jpg",441,295],"concorde":["Le pont de la Concorde","Pont_de_la_Concorde_2009-06-02_Paris_01.jpg",445,297],"orsay":["Le musée d’Orsay","Musee_d'Orsay_and_Pont_Royal,_North-West_view_140402_1.jpg",444,127],"arts":["Le pont des Arts et l’Institut","Pont_des_Arts,_6e_Arrondissement,_Paris_(HDR)_20140320_1.jpg",441,247],"vertgalant":["La pointe du Vert-Galant","Le_Vert_galant.jpg",445,293],"neuf":["Le Pont Neuf","The_western_sides_of_the_Île_de_la_Cité_and_the_Pont_Neuf,_14_July_2008.jpg",446,246],"veldhiv":["Plaque commémorative de la rafle du Vél d’Hiv","Rafle_du_Vel_d'Hiv_plaque.JPG",441,332],"birhakeim":["Le pont de Bir-Hakeim et la ligne 6","P1080370_Paris_VII-XV-XVI_pont_de_Bir_Hakeim_rwk.JPG",445,236],"dumas":["Le monument à Alexandre Dumas, par Gustave Doré","Monument_Alexandre_Dumas_Doré_Place_Catroux_Paris.jpg",284,429],"gaillard":["L’hôtel Gaillard, aujourd’hui Citéco","Hôtel_Gaillard,_1_place_du_Général-Catroux,_Paris_17e.jpg",441,282],"rotonde":["La rotonde du parc Monceau","Barrière_Chartres_-_Paris_VIII_(FR75)_-_2024-04-13_-_1.jpg",445,336],"pyramide":["La pyramide du parc Monceau","Pyramide_Parc_Monceau_-_Paris_VIII_(FR75)_-_2024-05-22_-_4.jpg",388,430],"naumachie":["La Naumachie, autochrome ancien","Colonnade_dans_le_parc_Monceau,_la_Naumachie_-_A39095S.jpg",443,330],"camondo":["Le musée Nissim-de-Camondo","Paris_(75008)_Hôtel_Moïse_de_Camondo_05.JPG",445,331],"garnerin":["Portrait d’André-Jacques Garnerin, 1802","André-Jacques_Garnerin_by_Edward_Hawke_Locker_1802.jpg",304,425],"monetparc":["Le Parc Monceau, Claude Monet, 1878","Claude_Monet_-_The_Parc_Monceau.jpg",321,428],"chopin":["Le monument à Chopin","Parc_Monceau_20060812_Frederic_Chopin.jpg",282,425],"rotonde2":["La rotonde, vestige du mur","La_Rotonde_du_Parc_Monceau_September_16,_2007.jpg",447,333],"galette":["La galette des rois","Galette_Frangipane_2021.jpg",441,293]};
+const PT={"Le ministre de Miromesnil":"miromesnil","L’avenue des galeries":"matignon","Des fontaines de cristal":"fontaine","Le Colisée de Paris":"champs","Face à l’Arc":"arc","À la sortie de Saint-Lazare":"lazare","La gare de Monet":"monetgare","Le passage du Havre et le lycée":"condorcet","Le boulevard des vitrines":"printemps","Levez les yeux":"coupole","L’anecdote du toit":"balcons","Le dos de l’Opéra":"opera","Le théâtre d’Offenbach":"varietes","Le temple de l’argent":"bourse","La maison des livres":"ovale","Regardez où vous marchez":"vivienne","Les symboles cachés":"vivienne","Le libraire et le bagnard":"vidocq","À deux pas, si vous avez dix minutes":"victoires","Le doyen des passages":"panoramas","Les vieilles enseignes":"panoramas","La lumière et Nana":"nana","Le voisin d’en face":"jouffroyp","La rue où mourut Molière":"moliere","Un boulevard sur un rempart":"pissarro","Deux arcs avant l’Arc":"stdenis","Une avenue pour une gare":"strasbourg","Place du Châtelet":"palmier","La tour sans église":"stjacques","Sur le Pont au Change":"horloge","La Sainte-Chapelle":"chapelle","L’Hôtel-Dieu":"hoteldieu","Charlemagne à cheval":"charlemagne","Quasimodo a sauvé Notre-Dame":"ndame","Le point zéro":"zero","Les rois décapités":"rois","Gargouilles ou chimères ?":"stryge","Le portail du Jugement dernier":"tympan","La flèche et son coq":"fleche","Héloïse et Abélard":"cloitre","Retournez-vous":"cloitre","Sur le pont":"pontstlouis","L’île aux vaches":"orleans","Regardez les portes":"ruestlouis","Les dragons du numéro 51":"chenizot","Les voisins célèbres":"berthillon","L’horloge suspendue":"horlogeile","L’atelier de Camille":"bourbon","Du milieu du pont":"lphilippe","La maison Couperin":"gervais","L’Hôtel de Ville":"hdv","La place de Grève":"greve","La place aux fleurs":"ternes","La salle Wagram":"wagram","L’Arc de Triomphe":"arc","Douze avenues":"rude","L’école du cadet Bonaparte":"ecolemil","Le maréchal et le Zouave":"bosquet","La rue Cler, tout près":"cler","La tour, de plus en plus près":"champ","Le patron est là":"buste","Vers le Trocadéro":"chaillot","Vers le Champ-de-Mars":"champ","Le pont qui a failli sauter":"iena","Le palais d’en face":"chaillot","L’heure bleue":"bleue","Au départ, un mur qui pousse":"branly","Pont de l’Alma":"zouave","La flamme de l’Alma":"flamme","Pont Alexandre III":"alex3","Pont de la Concorde":"concorde","Orsay face au Louvre":"orsay","Pont des Arts et Institut":"arts","Le square du Vert-Galant":"vertgalant","Pont Neuf":"neuf","Conciergerie et Notre-Dame":"horloge","Une place pour se souvenir":"veldhiv","Le viaduc de Passy":"birhakeim","La place des trois Dumas":"dumas","Un château de brique":"gaillard","La rotonde des impôts":"rotonde","Le jardin des illusions":"pyramide","Le rescapé de l’Hôtel de Ville":"hdv","La Naumachie":"naumachie","Les riches voisins":"camondo","Tombé du ciel":"garnerin","Le motif de Monet":"monetparc","Chopin et ses voisins":"chopin","Vous marchez sur un mur":"rotonde2","L’art de choisir":"galette"};
+const PH={"lazare":["La gare Saint-Lazare","Gare_de_Paris-Saint-Lazare_001.jpg",445,306],"monetgare":["La Gare Saint-Lazare, Claude Monet, 1877","La_Gare_Saint-Lazare_-_Claude_Monet.jpg",444,329],"condorcet":["Le lycée Condorcet","Façade_du_lycée_Condorcet,_Paris_12_mars_2014.jpg",441,294],"printemps":["Le Printemps Haussmann","Printemps_Haussmann.jpg",284,417],"coupole":["La coupole et le sapin, un Noël précédent","Galerie_Lafayette_Haussmann_Dome.jpg",348,419],"balcons":["Les balcons des Galeries Lafayette","Interior_of_Galeries_Lafayette_Haussmann_Paris_001.JPG",284,430],"opera":["La façade principale, de l’autre côté","Paris_Palais_Garnier_2010-04-06_16.55.07.jpg",445,255],"varietes":["Le théâtre des Variétés","Théatre_des_variétés.JPG",446,334],"bourse":["Le palais Brongniart","Palais_Brongniart_Facade.jpg",441,296],"ovale":["La salle ovale de la Bibliothèque nationale","Bibliothèque_nationale_de_France,_site_Richelieu_(salle_ovale).jpg",443,344],"vivienne":["La galerie Vivienne et ses mosaïques","GalerieVivienne1.jpg",356,428],"vidocq":["Vidocq, par Achille Devéria","Achille_Devéria_-_Vidocq.jpg",400,424],"victoires":["La place des Victoires","Place_de_la_Victoire,_Paris_13_August_2016_001.jpg",445,293],"panoramas":["Le passage des Panoramas","P1020609_Paris_II_Passage_des_Panoramas_rwk.JPG",323,418],"nana":["Nana, Édouard Manet, 1877","Edouard_Manet_037.jpg",319,417],"jouffroyp":["Le passage Jouffroy","Passage_Jouffroy_1.jpg",242,419],"moliere":["La rue de Richelieu et la fontaine Molière","P1050077_Paris_Ier_place_Mireille_fontaine_Molière_rwk.JPG",445,403],"pissarro":["Boulevard Montmartre, Camille Pissarro, 1897","Camille_Pissarro_-_Boulevard_Montmartre,_Spring_-_Google_Art_Project.jpg",441,353],"stdenis":["La porte Saint-Denis","Porte_Saint_Denis_-_Paris_X_(FR75)_-_2023-06-14_-_2.jpg",445,406],"strasbourg":["Le boulevard de Strasbourg","Boulevard_Strasbourg_-_Paris_X_(FR75)_-_2021-06-23_-_1.jpg",447,332],"palmier":["La fontaine du Palmier","Fontaine_du_Palmier_(35525924524).jpg",275,424],"stjacques":["La tour Saint-Jacques","Tour_Saint-Jacques_2008.jpg",259,425],"horloge":["La tour de l’Horloge, à la Conciergerie","P1160444_Paris_Ier_conciergerie_horloge_rwk.jpg",299,426],"chapelle":["La Sainte-Chapelle","Sainte-Chapelle_de_Paris_vue_du_Palais_de_justice.JPG",175,424],"hoteldieu":["L’entrée de l’Hôtel-Dieu","Fronton_de_l'Hôtel-Dieu.jpg",448,218],"charlemagne":["Charlemagne et ses leudes, en juillet 2026","Charlemagne_et_ses_leudes,_Parvis_Notre-Dame,_Paris,_July_2026.jpg",319,418],"ndame":["La façade, avant l’incendie de 2019","Notre-Dame_de_Paris_2013-07-24.jpg",314,418],"zero":["Le point zéro des routes de France","Point_Zéro_des_Routes_de_France_(1).JPG",442,333],"rois":["La galerie des rois","Galerie_des_rois,_Notre-Dame_Cathedral,_Paris_September_2013.jpg",284,425],"stryge":["La stryge, chimère de Viollet-le-Duc","Gárgola_de_Notre-Dame.jpg",445,334],"tympan":["Le tympan du Jugement dernier","Tympan_Portail_Jugement_Dernier_Cathédrale_Notre-Dame_Paris_1.jpg",443,296],"fleche":["La flèche, avant l’incendie","Flèche_Notre-Dame_de_Paris.jpg",282,417],"cloitre":["Le chevet et la rue du Cloître, avant l’incendie","P1060776_Paris_IV_rue_du_Cloitre-Notre-Dame_rwk.jpg",447,363],"pontstlouis":["Le pont Saint-Louis","France_Paris_Pont_Saint_Louis_01.JPG",441,201],"orleans":["Le quai d’Orléans","Île_Saint-Louis_-_Quai_d'Orléans_(Paris).jpg",445,331],"ruestlouis":["La rue Saint-Louis-en-l’Île","Rue_Saint_Louis_Île_-_Paris_IV_(FR75)_-_2021-06-05_-_2.jpg",446,334],"chenizot":["L’hôtel de Chenizot, au numéro 51","Hôtel_de_Chenizot,_janvier_2025_01.jpg",441,334],"berthillon":["Le glacier Berthillon","Paris_Berthillon,_12_July_2003.jpg",443,278],"horlogeile":["L’église et son horloge suspendue","Église_Saint-Louis-en-l'Île,_juin_2024_3.jpg",322,426],"bourbon":["Le quai de Bourbon","Quai_de_Bourbon_Paris_4e_001.JPG",441,298],"lphilippe":["Le pont Louis-Philippe, de nuit","Pont_Louis-Philippe_de_nuit_-_vue_aval.jpg",443,335],"gervais":["L’église Saint-Gervais","Facade_St-Gervais_St-Protais.jpg",324,416],"hdv":["L’Hôtel de Ville reconstruit","Hôtel_ville_façade_principale_Paris_11.jpg",441,192],"greve":["La place de l’Hôtel-de-Ville","CF6787_Paris_4e_place_Hotel_de_Ville_rwk.jpg",445,232],"miromesnil":["Le marquis de Miromesnil, buste par Houdon","Bust_of_the_Marquis_de_Miromesnil,_1775_CE._From_Paris,_France._By_Jean-Antoine_Houdon._The_Victoria_and_Albert_Museum,_London.jpg",223,327],"matignon":["L’avenue Matignon","Avenue_Matignon_-_Paris_VIII_(FR75)_-_2021-08-22_-_1.jpg",640,480],"fontaine":["Une fontaine des frères Bouroullec, au rond-point","Fontaine_rond-point_des_Champs-Élysées.jpg",480,575],"champs":["Les Champs-Élysées un soir de décembre, l’Arc au fond","Illuminations_de_Noël_2024_des_Champs-Élysées.jpg",640,480],"arc":["L’Arc de Triomphe","Arc_de_Triomphe_-_Août_2026.jpg",445,295],"ternes":["La place des Ternes","Paris_place_des_ternes.jpg",441,334],"wagram":["La salle Wagram, archives et affiche","Pub_tout_hist_wagram.jpg",431,424],"rude":["Le Départ des volontaires, François Rude","Le_Départ_des_volontaires_de_1792_by_François_Rude,_Paris_14_June_2015.jpg",280,417],"ecolemil":["L’École militaire","Central_building_of_Ecole_Militaire_at_dusk,_Paris_7e_20140607_1.jpg",444,180],"bosquet":["L’avenue Bosquet","Avenue_Bosquet_Paris.jpg",436,425],"cler":["La rue Cler","P1200290_Paris_VII_rue_Cler_rwk.jpg",441,355],"champ":["Le Champ-de-Mars, vu de la tour","Champ_de_Mars_from_the_Eiffel_Tower_-_July_2006_edit.jpg",436,417],"buste":["Le buste de Gustave Eiffel, au pilier nord","Buste_Eiffel_pilier_nord.jpg",292,427],"iena":["La tour et un cavalier du pont d’Iéna","P1080965_France,_Paris,_la_tour_Eiffel_et_le_guerrier_grec_du_pont_d'Iéna_sur_la_rive_droite_de_la_Seine_(5629751898).jpg",444,249],"chaillot":["Le Trocadéro et le pont d’Iéna","Trocadero_2016_(4).jpg",441,338],"bleue":["La Seine et la tour à l’heure bleue","Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg",445,287],"branly":["Le musée du quai Branly","Musée_du_quai_Branly_-_20150801_16h07_(10629).jpg",284,426],"zouave":["Le Zouave du pont de l’Alma","Paris-zouave-pont-de-l-alma.jpg",208,425],"flamme":["La flamme de la Liberté","Paris_Flamme_de_la_Liberté_1.jpg",448,309],"alex3":["Le pont Alexandre III","Pont_Alexandre_III_from_pont_de_la_Concorde,_Paris_17_May_2012.jpg",441,295],"concorde":["Le pont de la Concorde","Pont_de_la_Concorde_2009-06-02_Paris_01.jpg",445,297],"orsay":["Le musée d’Orsay","Musee_d'Orsay_and_Pont_Royal,_North-West_view_140402_1.jpg",444,127],"arts":["Le pont des Arts et l’Institut","Pont_des_Arts,_6e_Arrondissement,_Paris_(HDR)_20140320_1.jpg",441,247],"vertgalant":["La pointe du Vert-Galant","Le_Vert_galant.jpg",445,293],"neuf":["Le Pont Neuf","The_western_sides_of_the_Île_de_la_Cité_and_the_Pont_Neuf,_14_July_2008.jpg",446,246],"veldhiv":["Plaque commémorative de la rafle du Vél d’Hiv","Rafle_du_Vel_d'Hiv_plaque.JPG",441,332],"birhakeim":["Le pont de Bir-Hakeim et la ligne 6","P1080370_Paris_VII-XV-XVI_pont_de_Bir_Hakeim_rwk.JPG",445,236],"dumas":["Le monument à Alexandre Dumas, par Gustave Doré","Monument_Alexandre_Dumas_Doré_Place_Catroux_Paris.jpg",284,429],"gaillard":["L’hôtel Gaillard, aujourd’hui Citéco","Hôtel_Gaillard,_1_place_du_Général-Catroux,_Paris_17e.jpg",441,282],"rotonde":["La rotonde du parc Monceau","Barrière_Chartres_-_Paris_VIII_(FR75)_-_2024-04-13_-_1.jpg",445,336],"pyramide":["La pyramide du parc Monceau","Pyramide_Parc_Monceau_-_Paris_VIII_(FR75)_-_2024-05-22_-_4.jpg",388,430],"naumachie":["La Naumachie, autochrome ancien","Colonnade_dans_le_parc_Monceau,_la_Naumachie_-_A39095S.jpg",443,330],"camondo":["Le musée Nissim-de-Camondo","Paris_(75008)_Hôtel_Moïse_de_Camondo_05.JPG",445,331],"garnerin":["Portrait d’André-Jacques Garnerin, 1802","André-Jacques_Garnerin_by_Edward_Hawke_Locker_1802.jpg",304,425],"monetparc":["Le Parc Monceau, Claude Monet, 1878","Claude_Monet_-_The_Parc_Monceau.jpg",321,428],"chopin":["Le monument à Chopin","Parc_Monceau_20060812_Frederic_Chopin.jpg",282,425],"rotonde2":["La rotonde, vestige du mur","La_Rotonde_du_Parc_Monceau_September_16,_2007.jpg",447,333],"galette":["La galette des rois","Galette_Frangipane_2021.jpg",441,293]};
 const photo=(t,src)=>{const k=PT[t],p=PH[k];if(!p)return '';return `<figure class="ph"><img data-f="p/${k}.jpg" src="${src(`p/${k}.jpg`)}" width="${p[2]}" height="${p[3]}" alt="${p[0]}" loading="lazy"><figcaption>${p[0]}. <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[1])}">Crédit</a></figcaption></figure>`};
