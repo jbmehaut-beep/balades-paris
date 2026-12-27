@@ -4,8 +4,8 @@ const VILLES=[
  {id:'paris',nom:'Paris',texte:'Passages couverts, îles, tour Eiffel et Champs-Élysées.',photo:'p/ndame.jpg',carte:'P',balades:S,
   quartiers:[['o','Opéra et passages','#7a2a86'],['n','Notre-Dame et îles','#b3123f'],['e','Tour Eiffel','#1a5fa8'],['m','Champs, Étoile et Monceau','#23704a']],
   groupe:o=>o.i<6?'o':o.i<11?'n':o.i<13||o.i>16?'m':'e'},
- {id:'valenciennes',nom:'Valenciennes',texte:'L’Athènes du Nord : beffroi disparu, béguinage, remparts et prix de Rome.',photo:'p/v-hdv.jpg',carte:'V',balades:SV,
-  quartiers:[['n','Place d’Armes','#7a2a86'],['v','Vieux-Valenciennes','#b3123f'],['s','Saint-Géry','#9a5a00'],['r','Remparts','#1a5fa8'],['p','Place Verte','#23704a']],
+ {id:'valenciennes',nom:'Valenciennes',texte:'L’Athènes du Nord : beffroi disparu, béguinage, remparts, casernes et prix de Rome.',photo:'p/v-hdv.jpg',carte:'V',balades:SV,
+  quartiers:[['n','Place d’Armes','#7a2a86'],['v','Vieux-Valenciennes','#b3123f'],['s','Saint-Géry','#9a5a00'],['r','Remparts','#1a5fa8'],['p','Place Verte','#23704a'],['c','Casernes et Phénix','#0b6e78']],
   groupe:o=>o.gr}
 ];
 {
