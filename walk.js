@@ -68,6 +68,6 @@ $('wfull').onclick=()=>{full=!full;$('wfull').textContent=full?'Me suivre':'Tout
 $('wmode').onchange=e=>{setMode(e.target.value);if(ph==='walk')toward();else{if(mode!=='gps')pos=[w.st[k][0],w.st[k][1]];draw()}};
 $('wph').onclick=()=>{$('wbig').innerHTML=$('wph').innerHTML;$('wbig').hidden=false};$('wbig').onclick=()=>{$('wbig').hidden=true};
 $('wmap').onclick=e=>{const s=e.target.closest('[data-s]');if(s){k=+s.dataset.s;w.at=0;toward()}};
-/* point de départ d'une balade : latitude, longitude ; et l'inverse sur la carte de Paris */
+/* point de départ d'une balade : latitude, longitude ; et l'inverse sur la carte d'une ville */
  const depart=w=>toGeo(w.c,...(w.bateau?w.p[0]:w.st[0]));
- return {card,open,load,src,depart,surParis:g=>toPx('P',...g)}})();
+ return {card,open,close,load,src,depart,surCarte:toPx}})();

@@ -1,8 +1,8 @@
-/* Carte de Paris : un numéro par balade, posé au point de départ.
-   L : [{i,t,w,gr,q}], G : [[clé, nom, couleur]] ; renvoie la fonction qui affiche la carte */
+/* Carte d'une ville : un numéro par balade, posé au point de départ.
+   L : [{i,t,w,gr,q}], G : [[clé, nom, couleur]], o.ville : {nom, carte} ; renvoie la fonction qui affiche la carte */
 const CARTE=(el,L,G,o)=>{
  const col=Object.fromEntries(G.map(g=>[g[0],g[2]]));let gr=null,sel=null;
- L.forEach((b,n)=>{b.n=n+1;b.geo=WALK.depart(b.w);b.xy=WALK.surParis(b.geo);b.f=`p/${b.w.v||PT[b.w.st[Math.min(1,b.w.st.length-1)][2]]}.jpg`;
+ L.forEach((b,n)=>{b.n=n+1;b.geo=WALK.depart(b.w);b.xy=WALK.surCarte(o.ville.carte,...b.geo);b.f=`p/${b.w.v||PT[b.w.st[Math.min(1,b.w.st.length-1)][2]]}.jpg`;
   b.d=b.w.bateau?'le port de la Bourdonnais, au pied de la tour Eiffel':b.w.st[0][3];b.k=b.w.st.length+' arrêts'});
  el.innerHTML='<div class="cch"></div><div id="cmap"></div><div id="csel" aria-live="polite"></div><div id="clis"></div>';
  const [ch,map,card,lis]=el.children,vus=()=>L.filter(b=>gr===null||b.gr===gr);
@@ -16,11 +16,11 @@ const CARTE=(el,L,G,o)=>{
    p[i][0]=Math.max(v[0]+d*.6,Math.min(v[0]+v[2]-d*.6,p[i][0]));p[i][1]=Math.max(v[1]+d*.6,Math.min(v[1]+v[3]-d*.6,p[i][1]))}}return p}
  function plan(){const r=map.getBoundingClientRect();if(!r.width)return;const l=vus(),v=cadre(l,r.width/r.height),u=v[2]/r.width,P=ecarte(l,31*u,v);
   const g=l.map((b,i)=>{const [x,y]=P[i],[a,c]=b.xy,s=b.i===sel,R=(s?17:14)*u;return [s,`<g data-n="${b.i}" role="button" tabindex="0" aria-label="${b.n}. ${b.t}">${Math.hypot(x-a,y-c)>4*u?`<path d="M${a} ${c}L${x} ${y}" stroke="${col[b.gr]}" stroke-width="${2.5*u}"/><circle cx="${a}" cy="${c}" r="${4*u}" fill="${col[b.gr]}" stroke="#fff" stroke-width="${1.5*u}"/>`:''}<circle class="c" cx="${x}" cy="${y}" r="${R}" fill="${s?'#2a1026':col[b.gr]}" stroke="#fff" stroke-width="${(s?3.5:2)*u}"/><text x="${x}" y="${y}" dy=".36em" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-weight="700" font-size="${(s?17:14.5)*u}">${b.n}</text></g>`]}).sort((a,b)=>a[0]-b[0]);
-  map.innerHTML=`<svg viewBox="${v.map(n=>n.toFixed(1)).join(' ')}" role="group" aria-label="Carte de Paris, départs des balades"><image href="m/P.jpg" width="1351" height="892"/>${g.map(x=>x[1]).join('')}</svg>`}
+  map.innerHTML=`<svg viewBox="${v.map(n=>n.toFixed(1)).join(' ')}" role="group" aria-label="Carte de ${o.ville.nom}, départs des balades"><image href="m/${o.ville.carte}.jpg" width="1351" height="892"/>${g.map(x=>x[1]).join('')}</svg>`}
  function fiche(){const b=L.find(b=>b.i===sel);card.className=b?'':'vide';
   if(!b){card.innerHTML='<p>Touchez un numéro pour voir la balade et son point de départ.</p>';return}
   o.photo?.(b.f);card.innerHTML=`<img data-f="${b.f}" src="${WALK.src(b.f)}" alt=""><div><h3>${b.n}. ${b.t}</h3><p>Départ : ${b.d}.</p><p class="dim">${b.q?b.q+' · ':''}${b.k}</p></div><div class="r"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${b.geo.map(n=>n.toFixed(5)).join(',')}&travelmode=transit">M’y rendre</a><button class="go" data-o="${b.i}">Démarrer</button></div>`}
- function tout(){ch.innerHTML=[[null,'Tout Paris']].concat(G).map((g,i)=>`<button data-g="${i}" aria-pressed="${g[0]===gr}">${g[2]?`<i style="background:${g[2]}"></i>`:''}${g[1]}</button>`).join('');
+ function tout(){ch.innerHTML=[[null,'Toutes les balades']].concat(G).map((g,i)=>`<button data-g="${i}" aria-pressed="${g[0]===gr}">${g[2]?`<i style="background:${g[2]}"></i>`:''}${g[1]}</button>`).join('');
   lis.innerHTML=vus().map(b=>{const n=`<i style="background:${col[b.gr]}">${b.n}</i>`;return `<button class="bal${o.vignettes?' ph':''}" data-o="${b.i}">${o.vignettes?`<span><img loading="lazy" src="${b.f}" alt="">${n}</span>`:n}<span><b>${b.t}</b><small>${b.q?b.q+' · ':''}${b.k}</small><small>Départ : ${b.d}</small></span><span aria-hidden="true">→</span></button>`}).join('');plan();fiche()}
  const choix=e=>{const g=e.target.closest('[data-n]');if(g){sel=+g.dataset.n;plan();fiche()}};
  map.onclick=choix;map.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choix(e)}};
