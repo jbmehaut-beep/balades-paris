@@ -18,11 +18,12 @@ const box=(pts,pad,ar)=>{const x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);let a=Math.
 const all=w=>w.p.concat(w.st.map(s=>[s[0],s[1]]));
 function svg(w,vb,at,done){const u=vb[2]/(innerWidth<700?390:640),r=13*u;
  return `<svg viewBox="${vb.map(n=>n.toFixed(1)).join(' ')}" role="img" aria-label="Plan de la balade"><image href="${src(`m/${w.c}.jpg`)}" width="1351" height="892"/><polyline points="${w.p.map(p=>p.join()).join(' ')}" fill="none" stroke="#fff" stroke-width="${9*u}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${w.p.map(p=>p.join()).join(' ')}" fill="none" stroke="#b3123f" stroke-width="${5*u}" stroke-linejoin="round" stroke-linecap="round"/>${w.st.map((s,i)=>`<g data-s="${i}" style="cursor:pointer"><circle cx="${s[0]}" cy="${s[1]}" r="${i===at?r*1.35:r}" fill="${i<done?'#8a6a80':i===at?'#b3123f':'#4a1440'}" stroke="#fff" stroke-width="${2.5*u}"/><text x="${s[0]}" y="${s[1]}" dy=".36em" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-weight="700" font-size="${(i===at?17:14)*u}">${i+1}</text></g>`).join('')}<circle class="wdot" r="${8*u}" fill="#1a73e8" stroke="#fff" stroke-width="${3.5*u}" cx="-99" cy="-99"/></svg>`}
-/* circuit entier d'une balade dans un cadre de L sur H pixels : rien n'est coupé, quitte à dépasser un peu du plan */
-function circuit(w,L,H){const m=24,q=all(w),lim=[0,1].map(i=>[Math.min(...q.map(p=>p[i])),Math.max(...q.map(p=>p[i]))]),T=[L,H];
+/* cadre de L sur H pixels qui montre tous les points q : rien n'est coupé, quitte à dépasser un peu du plan */
+function entier(q,L,H){const m=24,lim=[0,1].map(i=>[Math.min(...q.map(p=>p[i])),Math.max(...q.map(p=>p[i]))]),T=[L,H];
  const e=Math.max(...lim.map(([a,b],i)=>Math.max((b-a)/(T[i]-2*m),(b-a+92)/T[i])));
  const o=lim.map(([a,b],i)=>{const t=T[i]*e,n=[1351,892][i]-t,c=Math.max(Math.min(0,n),Math.min(Math.max(0,n),(a+b-t)/2));return Math.max(b+m*e-t,Math.min(a-m*e,c))});
- return svg(w,[...o,L*e,H*e],-1,0)}
+ return [...o,L*e,H*e]}
+const circuit=(w,L,H)=>svg(w,entier(all(w),L,H),-1,0);
 const card=o=>o.w2?`<div class="mapcard">${svg(o.w2,box(all(o.w2),46,1.25),-1,0)}<button class="go" data-w="${o.i}">Démarrer la balade guidée, ${o.w2.st.length} arrêts</button><small class="dim">Fond de carte © contributeurs OpenStreetMap, ODbL</small></div>`:'';
 
 let o,w,k,ph,mode='pied',pos,tm=null,run=0,watch=null,full=false,paused=false;
@@ -32,8 +33,8 @@ function quiet(){run++;snd.pause()}
 /* écran gardé allumé tant que la balade est ouverte : verrouillé, le téléphone coupe le GPS.
    Le navigateur relâche le verrou quand la page passe à l'arrière-plan, on le redemande au retour. */
 let ecran=null,demande=false;
-async function eveil(){if(demande||ecran||document.hidden||!$('wdlg').open||!navigator.wakeLock)return;demande=true;
- try{const v=await navigator.wakeLock.request('screen');if($('wdlg').open){ecran=v;v.addEventListener('release',()=>{if(ecran===v)ecran=null})}else v.release()}catch{}demande=false}
+async function eveil(){if(demande||ecran||document.hidden||!document.querySelector('dialog[open]')||!navigator.wakeLock)return;demande=true;
+ try{const v=await navigator.wakeLock.request('screen');if(document.querySelector('dialog[open]')){ecran=v;v.addEventListener('release',()=>{if(ecran===v)ecran=null})}else v.release()}catch{}demande=false}
 function veille(){const v=ecran;ecran=null;v?.release().catch(()=>{})}
 document.addEventListener('visibilitychange',eveil);
 /* tracé jusqu'à l'arrêt suivant */
@@ -87,11 +88,14 @@ $('wmap').onclick=e=>{const s=e.target.closest('[data-s]');if(s){k=+s.dataset.s;
     Distance : le tracé, plus les arrêts situés après sa fin (à vol d'oiseau, majorés de 25 % pour les détours).
     Durée : marche à 4 km/h, commentaires (la voix dit 14,2 caractères par seconde) et une minute par arrêt pour regarder.
     En bateau, seule la distance est donnée : la durée dépend de la croisière. */
- function mesure({w2:w,g}){const long=l=>l.slice(1).reduce((s,b,i)=>s+D2(l[i],b),0);
+ function longueur(w){const long=l=>l.slice(1).reduce((s,b,i)=>s+D2(l[i],b),0);
   const ecart=s=>Math.min(...w.p.slice(1).map((b,i)=>{const a=w.p[i],x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((s[0]-a[0])*x+(s[1]-a[1])*y)/(x*x+y*y||1)));return D2([a[0]+t*x,a[1]+t*y],s)}));
-  const hors=w.st.filter(s=>ecart(s)*mpp(w.c)>100),m=(long(w.p)+1.25*long([w.p.at(-1),...hors]))*mpp(w.c);
-  const d=m<975?Math.max(50,Math.round(m/50)*50)+' m':(Math.round(m/100)/10+'').replace('.',',')+' km';
+  const hors=w.st.filter(s=>ecart(s)*mpp(w.c)>100),m=long(w.p)+1.25*long([w.p.at(-1),...hors]);return m*mpp(w.c)}
+ const enKm=m=>m<975?Math.max(50,Math.round(m/50)*50)+' m':(Math.round(m/100)/10+'').replace('.',',')+' km';
+ const enH=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+String(n%60).padStart(2,'0'):'');
+ const lecture=(g,s)=>(g.find(x=>x[0]===s[2])?.[1].length||0)/14.2;
+ function mesure({w2:w,g}){const m=longueur(w),d=enKm(m);
   if(w.bateau)return d+' en bateau';
-  const lu=w.st.reduce((s,a)=>s+(g.find(x=>x[0]===a[2])?.[1].length||0),0),n=Math.max(5,Math.round((m/4000*60+lu/14.2/60+w.st.length)/5)*5);
-  return `${d} · env. ${n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+String(n%60).padStart(2,'0'):'')}`}
- return {card,circuit,mesure,open,close,load,src,depart,surCarte:toPx}})();
+  const lu=w.st.reduce((s,a)=>s+lecture(g,a),0),n=Math.max(5,Math.round((m/4000*60+lu/60+w.st.length)/5)*5);
+  return `${d} · env. ${enH(n)}`}
+ return {card,circuit,entier,box,longueur,lecture,enKm,enH,mesure,open,close,load,src,depart,surCarte:toPx,surSol:toGeo,eveil,veille}})();
