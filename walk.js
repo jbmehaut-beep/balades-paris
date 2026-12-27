@@ -55,7 +55,7 @@ function text(){const s=w.st[k],c=g(),stop=ph==='stop',fin=ph==='fin',p=PH[PT[s[
  $('wre').disabled=fin;$('wbk').disabled=!k&&!fin}
 function draw(){mapv();text()}
 function toward(){ph='walk';paused=false;clearInterval(tm);const s=w.st[k],a=pos||w.p[0];if(!pos&&mode!=='gps')pos=a.slice();draw();$('wmid').scrollTop=0;
- for(const f of [son(cue(w.st[Math.min(k+1,w.st.length-1)])),son(g()),`p/${PT[s[2]]}.jpg`])load(f);
+ for(const f of [son(cue(w.st[Math.min(k+1,w.st.length-1)])),son(g()),PT[s[2]]&&`p/${PT[s[2]]}.jpg`])if(f)load(f);
  voice([cue(s)],()=>{if(mode==='sim')glide(route(a,s))});if(mode==='gps')near()}
 function glide(r){let L=0;for(let i=1;i<r.length;i++)L+=D2(r[i-1],r[i]);const T=Math.max(1800,Math.min(7000,L*22)),st=60;let e=0;clearInterval(tm);
  tm=setInterval(()=>{if(paused)return;e+=st;let d=L*Math.min(1,e/T),i=1;while(i<r.length-1&&d>D2(r[i-1],r[i]))d-=D2(r[i-1],r[i++]);const n=D2(r[i-1],r[i])||1,q=Math.min(1,d/n);pos=[0,1].map(z=>r[i-1][z]+(r[i][z]-r[i-1][z])*q);dot();if(e>=T){clearInterval(tm);arrive()}},st)}
@@ -65,7 +65,7 @@ function next(){clearInterval(tm);if(k+1<w.st.length){k++;toward()}else{ph='fin'
 function near(){if(mode!=='gps'||ph!=='walk'||!w.fix)return;const m=metres();msg(`GPS actif : arrêt à ${m} m`);if(m<=(w.bateau?140:30))arrive()}
 function setMode(m){mode=m;$('wmode').value=m;if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}w.fix=false;
  if(m==='gps'){pos=null;msg('Recherche de votre position…');watch=navigator.geolocation.watchPosition(p=>{const q=toPx(w.c,p.coords.latitude,p.coords.longitude);if(q[0]<0||q[1]<0||q[0]>1351||q[1]>892){w.fix=false;if(pos){pos=null;mapv()}msg(`GPS actif : vous êtes à ${loin(p.coords)} de cet arrêt, hors de la carte.`);return}pos=q;w.fix=true;if(ph==='walk'){mapv();near()}else dot()},e=>{msg(e.code===1?'Localisation refusée dans les réglages du téléphone.':'Position introuvable pour le moment.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}}
-function open(x,m){o=x;w=x.w2;k=0;w.at=0;pos=null;full=false;$('wfull').textContent='Tout le trajet';$('wbig').hidden=true;$('wdlg').showModal();eveil();document.body.style.overflow='hidden';w.st.forEach(s=>load(`p/${PT[s[2]]}.jpg`));o.g.forEach(c=>load(son(c)));w.st.forEach(s=>load(son(cue(s))));load(son(ICI));load(son(FIN));setMode(m);toward()}
+function open(x,m){o=x;w=x.w2;k=0;w.at=0;pos=null;full=false;$('wfull').textContent='Tout le trajet';$('wbig').hidden=true;$('wdlg').showModal();eveil();document.body.style.overflow='hidden';w.st.forEach(s=>PT[s[2]]&&load(`p/${PT[s[2]]}.jpg`));o.g.forEach(c=>load(son(c)));w.st.forEach(s=>load(son(cue(s))));load(son(ICI));load(son(FIN));setMode(m);toward()}
 function close(){quiet();clearInterval(tm);if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}document.body.style.overflow='';$('wdlg').close();veille()}
 $('wdlg').addEventListener('click',eveil);$('wx').onclick=close;$('wdlg').addEventListener('cancel',e=>{e.preventDefault();close()});
 $('wgo').onclick=()=>{if(ph==='fin'){k=0;w.at=0;pos=null;toward()}else if(mode==='sim'){paused=!paused;if(paused)snd.pause();else if(snd.src&&!snd.ended)snd.play().catch(()=>{});else if(ph==='stop')next();text()}else if(ph==='walk')arrive();else next()};
@@ -75,6 +75,6 @@ $('wfull').onclick=()=>{full=!full;$('wfull').textContent=full?'Me suivre':'Tout
 $('wmode').onchange=e=>{setMode(e.target.value);if(ph==='walk')toward();else{if(mode!=='gps')pos=[w.st[k][0],w.st[k][1]];draw()}};
 $('wph').onclick=()=>{$('wbig').innerHTML=$('wph').innerHTML;$('wbig').hidden=false};$('wbig').onclick=()=>{$('wbig').hidden=true};
 $('wmap').onclick=e=>{const s=e.target.closest('[data-s]');if(s){k=+s.dataset.s;w.at=0;toward()}};
-/* point de départ d'une balade : latitude, longitude ; et l'inverse sur la carte de Paris */
+/* point de départ d'une balade : latitude, longitude ; et l'inverse sur la carte d'une ville */
  const depart=w=>toGeo(w.c,...(w.bateau?w.p[0]:w.st[0]));
- return {card,open,load,src,depart,surParis:g=>toPx('P',...g)}})();
+ return {card,open,close,load,src,depart,surCarte:toPx}})();
