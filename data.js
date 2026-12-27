@@ -6,11 +6,11 @@ const S=[
   "g": [
    [
     "À la sortie de Saint-Lazare",
-    "Devant la gare, cherchez deux drôles de tours. L’une est faite de valises empilées, l’autre d’horloges qui donnent toutes une heure différente. Ce sont deux sculptures d’Arman. Ne réglez surtout pas votre montre dessus."
+    "Devant la gare, cherchez deux drôles de tours. L’une est faite de valises empilées, l’autre d’horloges qui donnent toutes une heure différente. Ce sont deux sculptures d’Arman. Elles sont là depuis 1985 et portent de jolis noms : Consigne à vie pour les bagages, L’Heure de tous pour les pendules. C’était sa manière : prendre un objet de tous les jours, et l’accumuler jusqu’à ce qu’on le regarde enfin. Ne réglez surtout pas votre montre dessus."
    ],
    [
     "La gare de Monet",
-    "En 1877, Claude Monet s’installa dans cette gare pour peindre la vapeur sous la verrière. Il en fit une douzaine de tableaux. La fumée a disparu, mais la verrière est toujours là."
+    "En 1877, Claude Monet s’installa dans cette gare pour peindre la vapeur sous la verrière. Il en fit une douzaine de tableaux. Il sortait de plusieurs années de paysages de campagne, et voulait maintenant peindre le progrès. Le quartier s’y prêtait : c’est par ici, en 1837, que partirent les trains de la ligne de Saint-Germain-en-Laye. La fumée a disparu, mais la verrière est toujours là."
    ]
   ],
   "w2": {
@@ -51,23 +51,23 @@ const S=[
   "g": [
    [
     "Le passage du Havre et le lycée",
-    "Ce passage date des années 1840, mais il a été entièrement refait en 1997. Juste à côté se trouve le lycée Condorcet. Parmi ses anciens élèves : Marcel Proust et Paul Verlaine. On imagine les récréations."
+    "Ce passage date des années 1840, mais il a été entièrement refait en 1997. Juste à côté se trouve le lycée Condorcet. Il occupe un ancien couvent de capucins, dessiné par Brongniart, l’architecte de la Bourse. Au dix-neuvième siècle, les autorités s’inquiétaient de ce passage trop tentant, si près des élèves. Parmi les anciens du lycée : Marcel Proust et Paul Verlaine. On imagine les récréations."
    ],
    [
     "Le boulevard des vitrines",
-    "Avant d’entrer, longez les vitrines animées. Puis reculez d’un pas et regardez aussi le voisin, le Printemps : ses rotondes d’angle, ses mosaïques et ses statues en font un vrai palais. Ces grands magasins se sont livré une guerre de façades, et nous en profitons encore."
+    "Avant d’entrer, longez les vitrines animées. Puis reculez d’un pas et regardez aussi le voisin, le Printemps : ses rotondes d’angle, ses mosaïques et ses statues en font un vrai palais. Fondé en 1865, le Printemps brûla en 1881. Il rouvrit deux ans plus tard, tout éclairé à l’électricité, une première pour un lieu public. C’est aussi lui qui fit des soldes de janvier un grand rendez-vous. Ces grands magasins se sont livré une guerre de façades, et nous en profitons encore."
    ],
    [
     "Levez les yeux",
-    "Nous sommes en 1912. Ferdinand Chanut veut que l’on entre ici comme dans un palais oriental. Il fait appel au maître verrier Jacques Gruber, et voici cette coupole de quarante-trois mètres, avec ses dix faisceaux de vitraux. Suivez maintenant les balcons : leur ferronnerie est attribuée à Louis Majorelle, l’un des grands noms de l’école de Nancy."
+    "Nous sommes en 1912. Ferdinand Chanut veut que l’on entre ici comme dans un palais oriental. Il fait appel au maître verrier Jacques Gruber, et voici cette coupole de quarante-trois mètres, avec ses dix faisceaux de vitraux. Suivez maintenant les balcons : leur ferronnerie est attribuée à Louis Majorelle, l’un des grands noms de l’école de Nancy. En bas, on trouvait quatre-vingt-seize rayons, un salon de thé, une bibliothèque et même un coiffeur. Seul le grand escalier d’honneur manque au décor : il a été démonté en 1974."
    ],
    [
     "L’anecdote du toit",
-    "En janvier 1919, l’aviateur Jules Védrines s’est posé sur la terrasse du magasin, juste au-dessus de vous. L’exploit était interdit, et la piste minuscule. Il a gagné son pari, une prime, et une amende."
+    "En janvier 1919, l’aviateur Jules Védrines s’est posé sur la terrasse du magasin, juste au-dessus de vous. L’exploit était interdit, et la piste minuscule, vingt-huit mètres sur douze. C’est le magasin lui-même qui avait lancé le défi, avec vingt-cinq mille francs à la clé. Védrines arriva dans un petit biplan Caudron, malgré la préfecture de police. Il a gagné son pari, une prime, et une amende."
    ],
    [
     "Le dos de l’Opéra",
-    "En face des Galeries, vous voyez l’arrière de l’Opéra Garnier. C’est le côté des artistes, celui par lequel entraient les décors. La façade officielle, elle, tourne le dos aux grands magasins."
+    "En face des Galeries, vous voyez l’arrière de l’Opéra Garnier. C’est le côté des artistes, celui par lequel entraient les décors. La façade officielle, elle, tourne le dos aux grands magasins. Et sous le bâtiment dort une immense cuve d’eau. En creusant, on était tombé sur un sol gorgé d’eau, et Charles Garnier fit construire ce bassin pour tenir les fondations. La légende en a fait un lac, et Gaston Leroux y a logé son Fantôme de l’Opéra."
    ]
   ],
   "w2": {
@@ -146,15 +146,15 @@ const S=[
   "g": [
    [
     "Le théâtre d’Offenbach",
-    "Sur le boulevard Montmartre, voici le théâtre des Variétés, ouvert en 1807. En 1864, on y créa La Belle Hélène d’Offenbach, et tout Paris fredonna les airs en sortant. Derrière, l’entrée des artistes donne sur le passage des Panoramas. Vous y serez tout à l’heure."
+    "Sur le boulevard Montmartre, voici le théâtre des Variétés, ouvert en 1807. On le doit à une femme de caractère, la Montansier. Sa troupe, au Palais-Royal, faisait de l’ombre à la Comédie-Française, et on la chassa. À soixante-dix-sept ans, elle alla plaider sa cause devant Napoléon, et obtint son théâtre. En 1864, on y créa La Belle Hélène d’Offenbach, et tout Paris fredonna les airs en sortant. Derrière, l’entrée des artistes donne sur le passage des Panoramas. Vous y serez tout à l’heure."
    ],
    [
     "Le temple de l’argent",
-    "Si vous descendez par la rue Vivienne, vous longez une immense colonnade grecque. Ce n’est pas un temple, mais le palais Brongniart, l’ancienne Bourse, voulue par Napoléon. On y criait les cours à la main jusqu’à l’arrivée des ordinateurs."
+    "Si vous descendez par la rue Vivienne, vous longez une immense colonnade grecque. Ce n’est pas un temple, mais le palais Brongniart, l’ancienne Bourse, voulue par Napoléon. Soixante-six colonnes corinthiennes en font le tour. L’architecte, Brongniart, mourut en 1813, treize ans avant la fin du chantier, mais l’édifice a gardé son nom. On y criait les cours à la main jusqu’à l’arrivée des ordinateurs. Les derniers marchés ont quitté les lieux en 1998."
    ],
    [
     "La maison des livres",
-    "Un peu plus loin, de longs murs austères : c’est le site Richelieu de la Bibliothèque nationale. Derrière, une salle de lecture ovale, l’une des plus belles de Paris. Les savants la fréquentaient déjà quand la galerie Vivienne était neuve."
+    "Un peu plus loin, de longs murs austères : c’est le site Richelieu de la Bibliothèque nationale. La bibliothèque du roi s’y installa en 1721, et les savants la fréquentaient déjà quand la galerie Vivienne était neuve. Derrière ces murs se cache une salle de lecture ovale, l’une des plus belles de Paris : près de quarante-quatre mètres de long, dix-huit de haut, une verrière au centre. Commencée en 1897, elle ne fut inaugurée qu’en 1936. Depuis 2022, elle est ouverte à tous, gratuitement."
    ]
   ],
   "w2": {
@@ -217,19 +217,19 @@ const S=[
   "g": [
    [
     "Regardez où vous marchez",
-    "Cette galerie date de 1823. Ses mosaïques sont l’œuvre de Giandomenico Facchina, l’artisan italien qui travailla aussi à l’Opéra Garnier. Les motifs semblent bouger quand on avance lentement. Essayez."
+    "Cette galerie date de 1823. Ses mosaïques sont l’œuvre de Giandomenico Facchina, l’artisan italien qui travailla aussi à l’Opéra Garnier. Il s’était formé sur les mosaïques de la basilique Saint-Marc, à Venise. Son astuce : assembler les petits cubes à l’envers, en atelier, sur un carton, puis poser le tout d’un seul coup dans le mortier frais. Les motifs semblent bouger quand on avance lentement. Essayez."
    ],
    [
     "Les symboles cachés",
-    "Arrêtez-vous sous la rotonde et cherchez les décors en relief : des ancres, des cornes d’abondance, des caducées. Tout cela parle de commerce et de prospérité. C’est de la publicité, en version 1823."
+    "Arrêtez-vous sous la rotonde et cherchez les décors en relief : des ancres, des cornes d’abondance, des caducées. Le caducée, ce bâton où s’enroulent deux serpents, est l’emblème de Mercure, dieu des marchands et aussi des voleurs. Tout cela parle de commerce et de prospérité. C’est de la publicité, en version 1823. La galerie fut l’affaire d’un notaire, maître Marchoux, qui lui donna d’abord son propre nom."
    ],
    [
     "Le libraire et le bagnard",
-    "La librairie Jousseaume est là depuis les premiers temps de la galerie. Et l’on raconte que Vidocq, l’ancien bagnard devenu chef de la Sûreté, habita l’immeuble du numéro 13. Un policier qui connaissait très bien les voleurs, et pour cause."
+    "La librairie Jousseaume est là depuis les premiers temps de la galerie. Et l’on raconte que Vidocq, l’ancien bagnard devenu chef de la Sûreté, habita l’immeuble du numéro 13. Un policier qui connaissait très bien les voleurs, et pour cause. Après la police, il ouvrit un bureau de renseignements privé, et revendiqua plus de huit mille clients. Sa devise : haine et guerre aux fripons, dévouement sans bornes au commerce. Balzac et Victor Hugo l’ont connu, et s’en sont inspirés."
    ],
    [
     "À deux pas, si vous avez dix minutes",
-    "En sortant rue des Petits-Champs, la place des Victoires est toute proche, avec son Louis XIV à cheval au centre d’un cercle de façades. De l’autre côté, le jardin du Palais-Royal et ses arcades. Gardez-en un pour une prochaine fois."
+    "En sortant rue des Petits-Champs, la place des Victoires est toute proche, avec son Louis XIV à cheval au centre d’un cercle de façades. Ce cavalier date de 1822. Avant lui, le Roi-Soleil était debout, en costume de sacre. En 1792, les révolutionnaires l’ont abattu et fondu pour en faire des canons. De l’autre côté, le jardin du Palais-Royal et ses arcades. Gardez-en un pour une prochaine fois."
    ]
   ],
   "w2": {
@@ -286,23 +286,23 @@ const S=[
   "g": [
    [
     "Le doyen des passages",
-    "Vous entrez dans le plus ancien passage couvert de Paris encore debout, ouvert en 1799. Son nom vient de deux rotondes disparues, où l’on montrait d’immenses toiles circulaires : on payait pour se croire à Rome ou à Naples. Le cinéma, un siècle avant l’heure."
+    "Vous entrez dans le plus ancien passage couvert de Paris encore debout, ouvert en 1799. Son nom vient de deux rotondes disparues, où l’on montrait d’immenses toiles circulaires : on payait pour se croire à Rome ou à Naples. Le cinéma, un siècle avant l’heure. L’attraction appartenait à un jeune ingénieur américain, Robert Fulton. Elle le faisait vivre pendant qu’il essayait de vendre à la France ses vraies inventions : un sous-marin et un bateau à vapeur."
    ],
    [
     "Les vieilles enseignes",
-    "Dans le passage, cherchez les enseignes suspendues et les devantures en bois sombre. Celle de l’ancien graveur Stern est la plus belle : on y imprimait les cartes de visite du beau monde. Le décor a été conservé, même si l’on y sert aujourd’hui à manger."
+    "Dans le passage, cherchez les enseignes suspendues et les devantures en bois sombre. Celle de l’ancien graveur Stern est la plus belle : on y imprimait les cartes de visite du beau monde. Autour, il y avait des confiseurs, des gantiers, des chapeliers, des marchands de jouets. On venait aussi pour marcher au sec : dehors, les rues étaient boueuses, et presque sans trottoirs. Le décor a été conservé, même si l’on y sert aujourd’hui à manger."
    ],
    [
     "La lumière et Nana",
-    "En 1817, on y essaya l’éclairage au gaz, et les Parisiens vinrent simplement voir la lumière. Plus tard, Zola y fit attendre le comte Muffat, qui guettait Nana à la sortie des artistes du théâtre des Variétés. Cette porte donne toujours sur le passage."
+    "Vers 1817, on y essaya l’éclairage au gaz, et les Parisiens vinrent simplement voir la lumière. Le principe avait été découvert par un ingénieur français, Philippe Lebon, dans une maison de l’île Saint-Louis. Plus tard, Zola y fit attendre le comte Muffat, qui guettait Nana à la sortie des artistes du théâtre des Variétés. Imaginez ce grand personnage, réduit à faire les cent pas entre les vitrines. Cette porte donne toujours sur le passage."
    ],
    [
     "Le voisin d’en face",
-    "De l’autre côté du boulevard, le passage Jouffroy prend la suite, avec sa charpente de métal et son sol chauffé dès l’origine. Le musée Grévin y a sa sortie. Et tout au bout, un petit hôtel nommé Chopin."
+    "De l’autre côté du boulevard, le passage Jouffroy prend la suite, avec sa charpente de métal et son sol chauffé dès l’origine. C’est le premier passage parisien entièrement construit en métal et en verre. Le musée Grévin y a sa sortie. On l’ouvrit en 1882, sur une idée d’un patron de journal, Arthur Meyer, associé au caricaturiste Alfred Grévin. Ils voulaient montrer en cire les célébrités du jour. Et tout au bout, un petit hôtel nommé Chopin. Il accueille des voyageurs depuis 1846."
    ],
    [
     "La rue où mourut Molière",
-    "Vous arrivez rue de Richelieu. Plus bas dans cette même rue, au numéro 40, Molière est mort le 17 février 1673, quelques heures après avoir joué Le Malade imaginaire. Il ne mourut donc pas sur scène, mais presque. Une fontaine lui rend hommage tout près. Bon présage pour une soirée de théâtre."
+    "Vous arrivez rue de Richelieu. Plus bas dans cette même rue, au numéro 40, Molière est mort le 17 février 1673, quelques heures après avoir joué Le Malade imaginaire. Il ne mourut donc pas sur scène, mais presque. Une fontaine lui rend hommage tout près. Elle date de 1844, et fut payée par une souscription nationale. C’était une première pour un simple citoyen : jusque-là, on réservait plutôt cet honneur aux rois. Bon présage pour une soirée de théâtre."
    ]
   ],
   "w2": {
@@ -385,15 +385,15 @@ const S=[
   "g": [
    [
     "Un boulevard sur un rempart",
-    "Les Grands Boulevards que vous suivez dessinent une courbe. Ce n’est pas un hasard : ils occupent l’ancien rempart de Paris, que Louis XIV fit abattre. On y planta des arbres, puis vinrent les cafés, et bientôt les théâtres."
+    "Les Grands Boulevards que vous suivez dessinent une courbe. Ce n’est pas un hasard : ils occupent l’ancien rempart de Paris, que Louis XIV fit abattre. Le mot lui-même en garde la trace : un boulevard, à l’origine, c’était un ouvrage de fortification. Les murs sont tombés, le nom est resté, et la promenade est devenue la grande distraction des Parisiens. On y planta des arbres, puis vinrent les cafés, et bientôt les théâtres."
    ],
    [
     "Deux arcs avant l’Arc",
-    "En sortant du métro, regardez vers la porte Saint-Denis, puis vers la porte Saint-Martin. Deux arcs de triomphe de Louis XIV, plus d’un siècle avant celui de Napoléon. La circulation les contourne comme si de rien n’était."
+    "En sortant du métro, regardez vers la porte Saint-Denis, puis vers la porte Saint-Martin. Deux arcs de triomphe de Louis XIV, plus d’un siècle avant celui de Napoléon. La première, de 1672, tient presque dans un carré : environ vingt-cinq mètres de haut, autant de large. Sur la seconde, un sculpteur a représenté le roi en Hercule, à demi nu, massue à la main, mais sans oublier sa perruque. La circulation les contourne comme si de rien n’était."
    ],
    [
     "Une avenue pour une gare",
-    "Le boulevard de Strasbourg fut percé dans les années 1850 pour ouvrir une perspective sur la gare de l’Est. Regardez au bout : on l’aperçoit, tout au fond. Votre théâtre, au numéro 4, a poussé dans la foulée."
+    "Le boulevard de Strasbourg fut percé dans les années 1850 pour ouvrir une perspective sur la gare de l’Est. On disait alors l’embarcadère de Strasbourg, d’où le nom du boulevard. L’idée était de donner de l’air aux gares, trop à l’étroit, et de faire couler la foule des voyageurs vers le cœur de Paris. Regardez au bout : on l’aperçoit, tout au fond. Votre théâtre, au numéro 4, a poussé dans la foulée."
    ]
   ],
   "w2": {
@@ -440,23 +440,23 @@ const S=[
   "g": [
    [
     "Place du Châtelet",
-    "Il y avait ici une forteresse et une prison redoutée. Aujourd’hui, une fontaine : des sphinx qui crachent de l’eau, et une colonne aux noms des victoires de Napoléon. De part et d’autre, deux théâtres jumeaux, dessinés par le même architecte, Gabriel Davioud."
+    "Il y avait ici une forteresse et une prison redoutée. Aujourd’hui, une fontaine : des sphinx qui crachent de l’eau, et une colonne aux noms des victoires de Napoléon. Regardez son sommet : ces feuilles de palmier lui ont donné son nom, la fontaine du Palmier. En 1858, pour qu’elle soit bien au centre de la nouvelle place, on déplaça le monument entier de douze mètres. De part et d’autre, deux théâtres jumeaux, dessinés par le même architecte, Gabriel Davioud."
    ],
    [
     "La tour sans église",
-    "Levez les yeux derrière la place. Cette tour gothique toute seule, c’est la tour Saint-Jacques, seul reste d’une église démolie après la Révolution. Des pèlerins partaient de là vers Compostelle."
+    "Levez les yeux derrière la place. Cette tour gothique toute seule, c’est la tour Saint-Jacques, seul reste d’une église démolie après la Révolution. Des pèlerins partaient de là vers Compostelle. La tour dépasse les cinquante mètres, et cela donna une idée à un industriel. En 1824, il y installa une fabrique de plombs de chasse : le métal fondu tombait du haut de la tour, et arrivait en bas en petites billes."
    ],
    [
     "Sur le Pont au Change",
-    "Changeurs et orfèvres tenaient boutique sur ce pont, d’où son nom. Au milieu, regardez la rive de la Cité : ces tours rondes et pointues sont celles de la Conciergerie. À l’angle, une horloge dorée sur fond bleu. C’est la plus ancienne horloge publique de Paris. La première fut posée au quatorzième siècle."
+    "Changeurs et orfèvres tenaient boutique sur ce pont, d’où son nom. Les maisons y étaient si serrées que l’on traversait sans voir la Seine. On les a rasées juste avant la Révolution. Au milieu, regardez la rive de la Cité : ces tours rondes et pointues sont celles de la Conciergerie. À l’angle, une horloge dorée sur fond bleu. C’est la plus ancienne horloge publique de Paris. La première fut posée au quatorzième siècle."
    ],
    [
     "La Sainte-Chapelle",
-    "Regardez dans le boulevard du Palais : une flèche dépasse des toits du palais de justice. C’est la Sainte-Chapelle, bâtie par Saint Louis pour abriter la couronne d’épines, et consacrée en 1248. La relique lui avait coûté plus cher que l’édifice."
+    "Regardez dans le boulevard du Palais : une flèche dépasse des toits du palais de justice. C’est la Sainte-Chapelle, bâtie par Saint Louis pour abriter la couronne d’épines, et consacrée en 1248. La relique lui avait coûté plus cher que l’édifice. Les comptes sont restés : cent trente-cinq mille livres pour la couronne, quarante mille pour la chapelle. Le chantier, lui, n’a duré que quatre à six ans. À l’intérieur, les murs ont presque disparu, remplacés par des vitraux : le roi voulait un coffret de verre pour son trésor."
    ],
    [
     "L’Hôtel-Dieu",
-    "À votre gauche, l’Hôtel-Dieu. La tradition fait remonter sa fondation à l’an 651, ce qui en ferait le plus ancien hôpital de Paris. Les bâtiments actuels datent du dix-neuvième siècle. Autrefois, les malades étaient de l’autre côté du parvis, au bord de la Seine."
+    "À votre gauche, l’Hôtel-Dieu. La tradition fait remonter sa fondation à l’an 651, ce qui en ferait le plus ancien hôpital de Paris. Les bâtiments actuels datent du dix-neuvième siècle. Autrefois, les malades étaient de l’autre côté du parvis, au bord de la Seine. On y soignait tout le monde, mais dans quelles conditions ! À la veille de la Révolution, un rapport compta plus de trois mille quatre cents malades pour douze cents lits. On s’y serrait donc à plusieurs."
    ]
   ],
   "w2": {
@@ -531,27 +531,27 @@ const S=[
   "g": [
    [
     "Charlemagne à cheval",
-    "Côté Seine, un cavalier de bronze avance entre deux guerriers : Charlemagne et ses leudes, œuvre des frères Rochet. Remarquez les moustaches. L’empereur à la barbe fleurie est une invention des poètes."
+    "Côté Seine, un cavalier de bronze avance entre deux guerriers : Charlemagne et ses leudes, c’est-à-dire ses fidèles, œuvre des frères Rochet. Remarquez les moustaches. L’empereur à la barbe fleurie est une invention des poètes. Le groupe, présenté à l’Exposition universelle de 1878, pèse environ quinze tonnes. La Ville l’accepta pour cette place, mais à titre provisoire. Près d’un siècle et demi plus tard, le provisoire tient toujours."
    ],
    [
     "Quasimodo a sauvé Notre-Dame",
-    "En 1831, la cathédrale tombait en ruine, et l’on parlait de démolir. Victor Hugo publia alors Notre-Dame de Paris. Le succès fut immense, et l’on finit par lancer la grande restauration. Un sonneur de cloches imaginaire a donc sauvé une église bien réelle."
+    "En 1831, la cathédrale tombait en ruine, et l’on parlait de démolir. Victor Hugo publia alors Notre-Dame de Paris. Dès la préface, il s’en prenait à ceux qui défigurent les vieux monuments. Le succès fut immense, et l’on finit par lancer la grande restauration. Elle commença en 1845, sous la direction de Lassus et de Viollet-le-Duc, et dura près de vingt ans. Un sonneur de cloches imaginaire a donc sauvé une église bien réelle."
    ],
    [
     "Le point zéro",
-    "Cherchez au sol, devant la cathédrale, une petite rose des vents en bronze, si les aménagements du parvis la laissent visible. C’est le point zéro : toutes les distances routières depuis Paris se comptent à partir d’ici. Valenciennes est donc à environ deux cents kilomètres de la semelle de vos chaussures."
+    "Cherchez au sol, devant la cathédrale, une petite rose des vents en bronze, si les aménagements du parvis la laissent visible. C’est le point zéro : toutes les distances routières depuis Paris se comptent à partir d’ici. Valenciennes est donc à environ deux cents kilomètres de la semelle de vos chaussures. La plaque a été posée en 1924, après douze ans de discussions au conseil municipal. Longtemps avant, on exposait à cet endroit des condamnés, au pied d’une échelle dressée devant l’église."
    ],
    [
     "Les rois décapités",
-    "Plus haut, vingt-huit rois alignés. Ce sont les rois de Juda, mais les révolutionnaires les ont pris pour des rois de France et leur ont coupé la tête. Une partie de ces têtes a été retrouvée en 1977, enterrée sous un immeuble du neuvième arrondissement. Elles sont au musée de Cluny. Celles que vous voyez datent du dix-neuvième siècle."
+    "Plus haut, vingt-huit rois alignés. Chacun mesure plus de trois mètres cinquante. Ce sont les rois de Juda, mais les révolutionnaires les ont pris pour des rois de France et leur ont coupé la tête. Une partie de ces têtes a été retrouvée en 1977, enterrée sous un immeuble du neuvième arrondissement. Vingt et une têtes sur vingt-huit, muettes depuis près de deux siècles. Elles sont au musée de Cluny. Celles que vous voyez datent du dix-neuvième siècle."
    ],
    [
     "Gargouilles ou chimères ?",
-    "Les gargouilles travaillent : ce sont des gouttières, elles crachent l’eau de pluie loin des murs. Les chimères, elles, ne font rien. Ces créatures accoudées à la galerie, là-haut, ont été imaginées au dix-neuvième siècle par Viollet-le-Duc. Le Moyen Âge que l’on photographie est parfois plus jeune que la photographie, ou presque."
+    "Les gargouilles travaillent : ce sont des gouttières, elles crachent l’eau de pluie loin des murs. Les chimères, elles, ne font rien. Ces créatures accoudées à la galerie, là-haut, ont été imaginées au dix-neuvième siècle par Viollet-le-Duc. Il y en a cinquante-quatre. La plus célèbre, la Stryge, regarde la ville le menton dans les mains, en tirant la langue. Le Moyen Âge que l’on photographie est parfois plus jeune que la photographie, ou presque."
    ],
    [
     "Le portail du Jugement dernier",
-    "Au centre, l’archange saint Michel pèse les âmes. Regardez bien la balance : un petit diable essaie de tricher."
+    "Au centre, l’archange saint Michel pèse les âmes. Regardez bien la balance : deux démons essaient de tricher en tirant sur un plateau. À gauche, les élus. À droite, les damnés, enchaînés, que l’on pousse vers l’enfer. Plus bas, les morts sortent de leurs tombes, et l’on reconnaît parmi eux un pape, un roi, des femmes, des guerriers. Le message était clair pour ceux qui ne savaient pas lire : ce jour-là, tout le monde fait la même queue."
    ]
   ],
   "w2": {
@@ -624,19 +624,19 @@ const S=[
   "g": [
    [
     "La flèche et son coq",
-    "Cherchez la flèche au-dessus du toit. Elle a été refaite à l’identique de celle de Viollet-le-Duc, en chêne et en plomb. Tout en haut, un coq doré, nouveau, dessiné par l’architecte Philippe Villeneuve. Il ressemble un peu à une flamme, et ce n’est pas un hasard."
+    "Cherchez la flèche au-dessus du toit. Elle a été refaite à l’identique de celle de Viollet-le-Duc, en chêne et en plomb. À sa base, des statues de cuivre représentent les apôtres. Elles ont échappé au feu de justesse : on les avait descendues quatre jours avant l’incendie. L’une d’elles, saint Thomas, a le visage de Viollet-le-Duc et se retourne pour admirer la flèche. Tout en haut, un coq doré, nouveau, dessiné par l’architecte Philippe Villeneuve. Il ressemble un peu à une flamme, et ce n’est pas un hasard."
    ],
    [
     "Héloïse et Abélard",
-    "Cette rue longeait le cloître des chanoines. L’un d’eux, Fulbert, logeait ici sa nièce Héloïse, et lui choisit pour professeur le brillant Abélard. Les leçons tournèrent à la passion, puis au drame. Neuf siècles après, on lit encore leurs lettres."
+    "Cette rue longeait le cloître des chanoines. L’un d’eux, Fulbert, logeait ici sa nièce Héloïse, et lui choisit pour professeur le brillant Abélard. Les leçons tournèrent à la passion, puis au drame. Un fils naquit, qu’ils appelèrent Astrolabe, comme l’instrument des astronomes. Fulbert, furieux, fit mutiler Abélard. Il devint moine, elle devint abbesse. Ils reposent ensemble au Père-Lachaise, depuis 1817. Neuf siècles après, on lit encore leurs lettres."
    ],
    [
     "Retournez-vous",
-    "Au milieu du pont, retournez-vous. De face, Notre-Dame est une forteresse. De dos, avec ses arcs-boutants tendus, on dirait un vaisseau à l’ancre. Un vaisseau encore en cale sèche, car le chantier continue de ce côté : vous voyez l’histoire en train de se faire."
+    "Au milieu du pont, retournez-vous. De face, Notre-Dame est une forteresse. De dos, avec ses arcs-boutants tendus, on dirait un vaisseau à l’ancre. Un vaisseau encore en cale sèche, car le chantier continue de ce côté : vous voyez l’histoire en train de se faire. Les grands arcs du chœur, lancés au quatorzième siècle, franchissent quinze mètres d’un seul bond. Ce sont eux qui retiennent les murs et permettent d’y ouvrir de si grandes fenêtres."
    ],
    [
     "Sur le pont",
-    "Ce petit pont est réservé aux piétons et souvent aux musiciens. À gauche, le bras de Seine et, plus loin, l’Hôtel de Ville. Devant vous, une autre île, un autre rythme. On change de siècle en trente pas."
+    "Ce petit pont est réservé aux piétons et souvent aux musiciens. Il a eu bien des malheurs. Le premier, en bois, connut une bousculade mortelle dès 1634. D’autres furent emportés par les crues, et en décembre 1939, une péniche fit tomber le pont entier dans la Seine. Celui-ci date de 1970. À gauche, le bras de Seine et, plus loin, l’Hôtel de Ville. Devant vous, une autre île, un autre rythme. On change de siècle en trente pas."
    ]
   ],
   "w2": {
@@ -697,27 +697,27 @@ const S=[
   "g": [
    [
     "L’île aux vaches",
-    "Il y a quatre siècles, vous auriez marché dans un pré. L’île servait de pâture, jusqu’à ce qu’on la lotisse d’un seul élan sous Louis XIII. D’où ces rues droites et ces hôtels particuliers qui se ressemblent comme des cousins."
+    "Il y a quatre siècles, vous auriez marché dans un pré. L’île servait de pâture, jusqu’à ce qu’on la lotisse d’un seul élan sous Louis XIII. D’où ces rues droites et ces hôtels particuliers qui se ressemblent comme des cousins. À l’origine, il y avait même deux îles, séparées par un bras d’eau. Un entrepreneur, Christophe Marie, le combla à ses frais, bâtit les quais et un pont, et se remboursa sur la vente des terrains. Le pont Marie porte son nom."
    ],
    [
     "Regardez les portes",
-    "Sur cette île, le spectacle est au niveau des yeux : lourdes portes à deux battants, heurtoirs de bronze, bornes de pierre qui protégeaient les murs des roues de carrosse. Si une porte est ouverte, un regard dans la cour suffit pour faire un bond de trois cents ans."
+    "Sur cette île, le spectacle est au niveau des yeux : lourdes portes à deux battants, heurtoirs de bronze, bornes de pierre qui protégeaient les murs des roues de carrosse. On les appelle des chasse-roues. Dehors, les quais avaient été relevés assez haut pour garder tout ce beau monde à l’abri des crues. Si une porte est ouverte, un regard dans la cour suffit pour faire un bond de trois cents ans."
    ],
    [
     "Les dragons du numéro 51",
-    "Rue Saint-Louis-en-l’Île, arrêtez-vous au numéro 51, l’hôtel de Chenizot. Le balcon semble porté par des chimères, des dragons de pierre aux ailes repliées. En 1719, son nouveau propriétaire voulait que l’on remarque sa porte. Trois siècles plus tard, c’est réussi."
+    "Rue Saint-Louis-en-l’Île, arrêtez-vous au numéro 51, l’hôtel de Chenizot. Le balcon semble porté par des chimères, des dragons de pierre aux ailes repliées. En 1719, son nouveau propriétaire voulait que l’on remarque sa porte. Trois siècles plus tard, c’est réussi. La maison en a vu d’autres. La future Madame Tallien y vécut jeune mariée. Puis l’archevêque de Paris s’y installa : Monseigneur Affre, blessé à mort en juin 1848 près d’une barricade. Des gendarmes lui succédèrent."
    ],
    [
     "Les voisins célèbres",
-    "Côté quai d’Anjou, à l’hôtel de Lauzun, le jeune Baudelaire louait un petit logement sous les toits. Et le glacier Berthillon, lui, est là depuis 1954. Même un 31 décembre, certains font la queue."
+    "Côté quai d’Anjou, à l’hôtel de Lauzun, le jeune Baudelaire louait un petit logement sous les toits. Il y resta deux ans, et s’endetta chez le brocanteur du rez-de-chaussée. Son voisin Théophile Gautier fréquentait, dans la même maison, le club des Haschischins. Et le glacier Berthillon, lui, est là depuis 1954. La maison compte environ quatre-vingt-dix parfums, et ferme en plein été, ce qui est assez élégant pour un glacier. Même un 31 décembre, certains font la queue."
    ],
    [
     "L’horloge suspendue",
-    "Cherchez l’horloge de fer qui avance au-dessus de la rue, comme une enseigne. Elle signale l’église Saint-Louis-en-l’Île, dont l’intérieur, tout en dorures, contraste avec la discrétion de la façade."
+    "Cherchez l’horloge de fer qui avance au-dessus de la rue, comme une enseigne. Elle signale l’église Saint-Louis-en-l’Île, dont l’intérieur, tout en dorures, contraste avec la discrétion de la façade. Regardez aussi le clocher. La foudre avait détruit le premier, en 1740. On construisit donc celui-ci en forme d’obélisque, percé de grands trous, pour laisser passer le vent qui souffle fort sur l’île."
    ],
    [
     "L’atelier de Camille",
-    "Si vous rejoignez le quai de Bourbon, au numéro 19, une plaque rappelle que Camille Claudel vécut et travailla ici, de 1899 à 1913. Le quai est l’un des plus silencieux de Paris. Laissez passer un moment sans parler."
+    "Si vous rejoignez le quai de Bourbon, au numéro 19, une plaque rappelle que Camille Claudel vécut et travailla ici, de 1899 à 1913. En mars 1913, quelques jours après la mort de son père, sa famille la fit interner. Elle resta enfermée trente ans, jusqu’à sa mort, et ne sculpta plus. Il fallut attendre les années 1980 pour que l’on redécouvre vraiment son œuvre. Le quai est l’un des plus silencieux de Paris. Laissez passer un moment sans parler."
    ]
   ],
   "w2": {
@@ -806,19 +806,19 @@ const S=[
   "g": [
    [
     "Du milieu du pont",
-    "Arrêtez-vous au milieu du pont Louis-Philippe. D’un côté, la pointe de l’île que vous quittez. De l’autre, l’île de la Cité et la cathédrale. La Seine se sépare ici en deux bras, et l’on comprend que Paris est né sur un bateau de pierre."
+    "Arrêtez-vous au milieu du pont Louis-Philippe. D’un côté, la pointe de l’île que vous quittez. De l’autre, l’île de la Cité et la cathédrale. Le roi Louis-Philippe avait posé lui-même la première pierre d’un pont suspendu, en 1833. Le pont fut incendié à la révolution de 1848, puis rebaptisé pont de la Réforme. Celui-ci date de 1862, et le roi a retrouvé son nom. La Seine se sépare ici en deux bras, et l’on comprend que Paris est né sur un bateau de pierre."
    ],
    [
     "La maison Couperin",
-    "En montant sur le quai, repérez l’église Saint-Gervais, derrière l’Hôtel de Ville. Pendant près de deux siècles, ses organistes ont porté le même nom : Couperin. Le grand François y tint l’orgue. Une dynastie entière, au même clavier."
+    "En montant sur le quai, repérez l’église Saint-Gervais, derrière l’Hôtel de Ville. Pendant près de deux siècles, ses organistes ont porté le même nom : Couperin. Le grand François y tint l’orgue. L’instrument est toujours là. Une dynastie entière, au même clavier. L’église a aussi connu un jour terrible : le Vendredi saint de 1918, un obus allemand, tiré de très loin, creva le toit de la nef pendant l’office. Il y eut plus de quatre-vingt-dix morts."
    ],
    [
     "L’Hôtel de Ville",
-    "Si vous passez près du pont d’Arcole, voici l’Hôtel de Ville. Il a l’air de la Renaissance, mais il date des années 1870 et 1880 : l’ancien avait brûlé pendant la Commune. On l’a rebâti dans le même esprit. Vous croiserez samedi, au parc Monceau, un morceau rescapé du premier."
+    "Si vous passez près du pont d’Arcole, voici l’Hôtel de Ville. Il a l’air de la Renaissance, mais il date des années 1870 et 1880 : l’ancien avait brûlé pendant la Commune. Les archives partirent en fumée, et avec elles l’état civil de générations de Parisiens. On l’a rebâti dans le même esprit. Sur les façades, une foule de statues : ce sont des Parisiens célèbres, artistes, savants ou politiques. Vous croiserez samedi, au parc Monceau, un morceau rescapé du premier."
    ],
    [
     "La place de Grève",
-    "Cette place s’appelait la place de Grève, car elle descendait en pente jusqu’à la Seine. Les ouvriers sans travail s’y retrouvaient pour se faire embaucher. Faire grève, au départ, c’était donc chercher du travail."
+    "Cette place s’appelait la place de Grève, car elle descendait en pente jusqu’à la Seine. C’était un port de sable et de gravier, où l’on déchargeait les bateaux. C’était aussi la place des exécutions. La guillotine y servit pour la première fois, le 25 avril 1792, et la foule, habituée à plus long, fut déçue. Les ouvriers sans travail s’y retrouvaient pour se faire embaucher. Faire grève, au départ, c’était donc chercher du travail."
    ]
   ],
   "w2": {
@@ -887,23 +887,23 @@ const S=[
   "g": [
    [
     "Le ministre de Miromesnil",
-    "La station porte le nom du marquis de Miromesnil, garde des Sceaux de Louis XVI. Il était en poste en 1780, quand le roi abolit la question préparatoire, c’est-à-dire la torture infligée aux accusés pour leur arracher des aveux. Un nom de métro qui mérite un petit salut."
+    "La station porte le nom du marquis de Miromesnil, garde des Sceaux de Louis XVI. Il était en poste en 1780, quand le roi abolit la question préparatoire, c’est-à-dire la torture infligée aux accusés pour leur arracher des aveux. C’est lui qui rédigea l’ordonnance. Ses contemporains le décrivaient plein d’énergie, mais un peu pique-assiette, car il n’avait pas de fortune. Un nom de métro qui mérite un petit salut."
    ],
    [
     "L’avenue des galeries",
-    "Vous voici avenue Matignon. Ne cherchez pas le Premier ministre : l’hôtel de Matignon est de l’autre côté de la Seine. Ici, on vend des tableaux. Les galeries se touchent, et la maison Christie’s est au numéro 9. Tout en bas, au numéro 3, le poète allemand Henri Heine est mort en 1856."
+    "Vous voici avenue Matignon. Ne cherchez pas le Premier ministre : l’hôtel de Matignon est de l’autre côté de la Seine. Ici, on vend des tableaux. Les galeries se touchent, et la maison Christie’s est au numéro 9. Tout en bas, au numéro 3, le poète allemand Henri Heine est mort en 1856. Il habitait au cinquième étage, très malade. Un visiteur se souvenait surtout d’un grand portrait de Madame Heine, en robe noire."
    ],
    [
     "Des fontaines de cristal",
-    "Autour du rond-point, six bassins du dix-neuvième siècle étaient à sec depuis vingt ans. En 2019, deux frères designers, Ronan et Erwan Bouroullec, y ont dressé ces grands mâts de bronze, hauts de treize mètres. L’eau redescend dans des tubes de cristal. C’est ici que les jardins s’arrêtent et que l’avenue commence à monter vers l’Arc."
+    "Autour du rond-point, six bassins du dix-neuvième siècle étaient à sec depuis vingt ans. La foule les avait abîmés un soir de juillet 1998, en fêtant la Coupe du monde de football. En 2019, deux frères designers, Ronan et Erwan Bouroullec, y ont dressé ces grands mâts de bronze, hauts de treize mètres. L’eau redescend dans des tubes de cristal. Le rond-point, lui, fut dessiné par Le Nôtre, le jardinier de Versailles, en 1670. C’est ici que les jardins s’arrêtent et que l’avenue commence à monter vers l’Arc."
    ],
    [
     "Le Colisée de Paris",
-    "La rue du Colisée ne doit rien aux gladiateurs. En 1771, on ouvrit ici un immense palais des fêtes, avec salles de danse, spectacles et feux d’artifice. Les frais furent énormes, les recettes beaucoup moins. En 1780, tout était fini. Mais on vient toujours faire la fête au même endroit."
+    "La rue du Colisée ne doit rien aux gladiateurs. En 1771, on ouvrit ici un immense palais des fêtes, avec salles de danse, spectacles et feux d’artifice. Deux mille bougies l’éclairaient, et il pouvait recevoir, dit-on, quarante mille personnes. Il y avait même un bassin pour des batailles navales. Les frais furent énormes, les recettes beaucoup moins. En 1780, tout était fini. Mais on vient toujours faire la fête au même endroit."
    ],
    [
     "Face à l’Arc",
-    "Vous êtes à peu près au milieu des Champs-Élysées. L’avenue mesure près de deux kilomètres, et elle monte jusqu’à l’Arc de Triomphe : c’est ce qui le rend si visible. Si la chaussée est piétonne, mettez-vous bien au centre, loin des arbres. Repérez aussi une rue de côté pour repartir. Et maintenant, levez les yeux."
+    "Vous êtes à peu près au milieu des Champs-Élysées. L’avenue mesure près de deux kilomètres, et elle monte jusqu’à l’Arc de Triomphe : c’est ce qui le rend si visible. Cette pente si régulière n’est pas naturelle. Vers 1770, on abaissa la colline de cinq mètres, et l’on étala la terre pour adoucir la montée. Si la chaussée est piétonne, mettez-vous bien au centre, loin des arbres. Repérez aussi une rue de côté pour repartir. Et maintenant, levez les yeux."
    ]
   ],
   "w2": {
@@ -1015,19 +1015,19 @@ const S=[
   "g": [
    [
     "La place aux fleurs",
-    "La place des Ternes a son marché aux fleurs, au milieu de la circulation. Même fermé, il donne à la place un petit air de village. C’est ici que commence la montée vers l’Étoile."
+    "La place des Ternes a son marché aux fleurs, au milieu de la circulation. Même fermé, il donne à la place un petit air de village. C’était autrefois une porte de la ville. Le 25 juin 1791, une foule muette y attendait Louis XVI, rattrapé après sa fuite à Varennes. Une consigne était affichée : quiconque applaudira le roi sera bâtonné, quiconque l’insultera sera pendu. C’est ici que commence la montée vers l’Étoile."
    ],
    [
     "La salle Wagram",
-    "Au numéro 39 de l’avenue se cache la salle Wagram, un ancien bal public devenu l’une des grandes salles de fête de Paris au dix-neuvième siècle. On y a dansé, boxé, exposé des automobiles et enregistré de la musique. Ce soir, on y danse peut-être encore."
+    "Au numéro 39 de l’avenue se cache la salle Wagram, un ancien bal public devenu l’une des grandes salles de fête de Paris au dix-neuvième siècle. Tout commença en 1812, quand un ancien soldat de la Garde impériale ouvrit une guinguette juste hors des murs, là où le vin échappait aux taxes. La salle actuelle date de 1865. On y a dansé, boxé, exposé des automobiles et enregistré de la musique. Ce soir, on y danse peut-être encore."
    ],
    [
     "L’Arc de Triomphe",
-    "Napoléon l’a voulu au lendemain d’Austerlitz, mais ne l’a jamais vu terminé. Pour son mariage avec Marie-Louise, en 1810, on dut dresser une maquette grandeur nature, en bois et en toile. L’arc fut achevé en 1836, quinze ans après sa mort."
+    "Napoléon l’a voulu au lendemain d’Austerlitz, mais ne l’a jamais vu terminé. Pour son mariage avec Marie-Louise, en 1810, on dut dresser une maquette grandeur nature, en bois et en toile. Les vraies piles ne dépassaient alors le sol que d’un mètre. L’arc fut achevé en 1836, quinze ans après sa mort. Napoléon finit tout de même par passer sous son arc, le 15 décembre 1840 : c’était le cortège qui ramenait ses cendres."
    ],
    [
     "Douze avenues",
-    "Autour de l’Arc, douze avenues dessinent une étoile : c’est l’ancien nom de la place. Sous la voûte, la flamme du Soldat inconnu est ravivée chaque soir depuis 1923, même les soirs de fête. Sur les murs, cherchez la Marseillaise de Rude, cette femme ailée qui crie et entraîne tout le monde."
+    "Autour de l’Arc, douze avenues dessinent une étoile : c’est l’ancien nom de la place. Sous la voûte, la flamme du Soldat inconnu est ravivée chaque soir depuis 1923, même les soirs de fête. Ce soldat fut choisi à Verdun, en 1920, parmi huit cercueils identiques. Un jeune soldat de vingt et un ans, Auguste Thin, posa un bouquet d’œillets sur l’un d’eux, et personne n’a jamais su qui il était. Sur les murs, cherchez la Marseillaise de Rude, cette femme ailée qui crie et entraîne tout le monde."
    ]
   ],
   "w2": {
@@ -1088,23 +1088,23 @@ const S=[
   "g": [
    [
     "L’école du cadet Bonaparte",
-    "Au bout de l’avenue, cette longue façade à dôme est l’École militaire, voulue par Louis XV. Un jeune Corse y entra en 1784. Il en sortit officier au bout d’un an. Le Champ-de-Mars, juste devant, était son terrain d’exercice."
+    "Au bout de l’avenue, cette longue façade à dôme est l’École militaire, voulue par Louis XV. Elle devait instruire cinq cents jeunes nobles sans fortune, avec l’appui de la marquise de Pompadour. Pour la financer, on eut une idée habile : une taxe sur les cartes à jouer. Un jeune Corse y entra en 1784. Il en sortit officier au bout d’un an. Le Champ-de-Mars, juste devant, était son terrain d’exercice."
    ],
    [
     "Le maréchal et le Zouave",
-    "L’avenue porte le nom du maréchal Bosquet, héros de la guerre de Crimée et de la bataille de l’Alma. Retenez ce nom : ce soir, depuis le bateau, vous croiserez un de ses compagnons d’armes, en pierre, les pieds presque dans l’eau."
+    "L’avenue porte le nom du maréchal Bosquet, héros de la guerre de Crimée. C’est à lui que l’on prête un mot célèbre, devant la charge désespérée de la cavalerie anglaise : c’est magnifique, mais ce n’est pas la guerre. Il s’illustra aussi à la bataille de l’Alma. Retenez ce nom : ce soir, depuis le bateau, vous croiserez un de ses compagnons d’armes, en pierre, les pieds presque dans l’eau."
    ],
    [
     "La rue Cler, tout près",
-    "S’il vous reste quelques minutes, la rue Cler est à deux pas, parallèle à l’avenue. C’est la rue commerçante du quartier, l’équivalent de votre rue de Lévis. Un 1er janvier, beaucoup de boutiques seront fermées, mais les cafés sont souvent là."
+    "S’il vous reste quelques minutes, la rue Cler est à deux pas, parallèle à l’avenue. C’est la rue commerçante du quartier, l’équivalent de votre rue de Lévis. Elle porte le nom d’un général tué à la bataille de Magenta, en 1859. Au coin, le numéro 1 rappelle encore le vieux village du Gros-Caillou, qui se trouvait ici avant les grandes avenues. Un 1er janvier, beaucoup de boutiques seront fermées, mais les cafés sont souvent là."
    ],
    [
     "La tour, de plus en plus près",
-    "Avec votre guide, vous allez rejoindre la tour à pied. À mesure que vous approchez, la dentelle devient charpente. Sous le premier étage, cherchez des lettres d’or : ce sont les noms de soixante-douze savants et ingénieurs. Eiffel voulait rappeler que sa tour était aussi une affaire de science."
+    "Avec votre guide, vous allez rejoindre la tour à pied. À mesure que vous approchez, la dentelle devient charpente. Il y a là deux millions et demi de rivets, et le chantier n’a duré qu’un peu plus de deux ans, sans jamais plus de deux cent cinquante ouvriers à la fois. Sous le premier étage, cherchez des lettres d’or : ce sont les noms de soixante-douze savants et ingénieurs. Eiffel voulait rappeler que sa tour était aussi une affaire de science."
    ],
    [
     "Le patron est là",
-    "Au pied du pilier nord, un buste doré : c’est Gustave Eiffel, par le sculpteur Bourdelle. Et sous l’arche, placez-vous au centre et regardez droit vers le haut. C’est la vue que l’on oublie toujours de prendre."
+    "Au pied du pilier nord, un buste doré : c’est Gustave Eiffel, par le sculpteur Bourdelle. Il fut inauguré en 1929. La tour, elle, ne devait lui être confiée que pour vingt ans. C’est la radio qui l’a sauvée : Eiffel soutint des essais de télégraphie sans fil au sommet, et la tour devint trop utile pour disparaître. Et sous l’arche, placez-vous au centre et regardez droit vers le haut. C’est la vue que l’on oublie toujours de prendre."
    ]
   ],
   "w2": {
@@ -1164,15 +1164,15 @@ const S=[
   "g": [
    [
     "Le pont qui a failli sauter",
-    "Devant la tour, le pont d’Iéna porte le nom d’une victoire de Napoléon sur la Prusse. En 1815, le maréchal prussien Blücher, vexé, voulut le faire sauter. Louis XVIII s’y opposa. Aux quatre coins, des guerriers et leurs chevaux montent toujours la garde."
+    "Devant la tour, le pont d’Iéna porte le nom d’une victoire de Napoléon sur la Prusse. En 1815, le maréchal prussien Blücher, vexé, voulut le faire sauter. Louis XVIII protesta, sans succès. C’est le tsar Alexandre qui sauva le pont, en menaçant, dit-on, d’aller se placer dessus. On effaça seulement les aigles impériales et, pour un temps, le nom. Aux quatre coins, des guerriers et leurs chevaux montent la garde depuis 1853 : un Gaulois, un Romain, un Arabe et un Grec."
    ],
    [
     "Le palais d’en face",
-    "De l’autre côté du pont, les deux ailes courbes du palais de Chaillot. Il fut construit pour l’Exposition de 1937. L’esplanade, au milieu, est vide exprès : l’architecture s’écarte pour laisser passer le regard. Rare modestie."
+    "De l’autre côté du pont, les deux ailes courbes du palais de Chaillot. Il fut construit pour l’Exposition de 1937. Sur les façades, des phrases en lettres d’or sont de Paul Valéry. Et c’est ici, le 10 décembre 1948, que les Nations unies ont adopté la Déclaration universelle des droits de l’homme. L’esplanade, au milieu, est vide exprès : l’architecture s’écarte pour laisser passer le regard. Rare modestie."
    ],
    [
     "L’heure bleue",
-    "Dans le quart d’heure qui suit le coucher du soleil, le ciel vire au bleu profond et la tour s’allume. Pour la photo, éloignez-vous un peu et prenez aussi le reflet dans la Seine."
+    "Dans le quart d’heure qui suit le coucher du soleil, le ciel vire au bleu profond et la tour s’allume. Le soir, à chaque heure pile, elle se met aussi à scintiller pendant quelques minutes. L’idée date du passage à l’an 2000 : vingt mille ampoules furent installées pour fêter l’événement. Pour la photo, éloignez-vous un peu et prenez aussi le reflet dans la Seine. Et regardez les passants autour de vous : pendant quelques minutes, tout le monde lève la tête en même temps."
    ]
   ],
   "w2": {
@@ -1228,43 +1228,43 @@ const S=[
   "g": [
    [
     "Au départ, un mur qui pousse",
-    "Juste après le départ, sur la rive de la tour Eiffel, voici le musée du quai Branly. L’un de ses murs est entièrement couvert de plantes : c’est un jardin vertical du botaniste Patrick Blanc. De nuit, on devine surtout une grande masse sombre et feuillue."
+    "Juste après le départ, sur la rive de la tour Eiffel, voici le musée du quai Branly. L’un de ses murs est entièrement couvert de plantes : c’est un jardin vertical du botaniste Patrick Blanc. Il compte environ quinze mille plantes, de cent cinquante espèces. Le musée, ouvert en 2006 et dessiné par Jean Nouvel, conserve des arts d’Afrique, d’Asie, d’Océanie et des Amériques. De nuit, on devine surtout une grande masse sombre et feuillue."
    ],
    [
     "Pont de l’Alma",
-    "Cherchez le soldat de pierre contre une pile du pont. C’est le Zouave, le mètre ruban des Parisiens : quand la Seine monte, on regarde où il en est. En 1910, il avait de l’eau jusqu’aux épaules."
+    "Cherchez le soldat de pierre contre une pile du pont. C’est le Zouave, le mètre ruban des Parisiens : quand la Seine monte, on regarde où il en est. Il avait autrefois trois camarades autour du pont : un grenadier, un chasseur et un artilleur. Ils ont été envoyés ailleurs lors de la reconstruction, dans les années 1970. Lui seul est resté à son poste. En 1910, il avait de l’eau jusqu’aux épaules."
    ],
    [
     "La flamme de l’Alma",
-    "Au-dessus du pont, sur la rive droite, brille une flamme dorée. C’est la réplique exacte de celle que porte la statue de la Liberté, à New York. Depuis 1997, beaucoup y déposent des fleurs pour Diana, morte dans le tunnel voisin."
+    "Au-dessus du pont, sur la rive droite, brille une flamme dorée. C’est la réplique exacte de celle que porte la statue de la Liberté, à New York. Elle fut offerte pour remercier les artisans français qui avaient restauré la torche de la statue. Depuis 1997, beaucoup y déposent des fleurs pour Diana, morte dans le tunnel voisin. La place porte aujourd’hui le nom de la princesse."
    ],
    [
     "Pont Alexandre III",
-    "Le plus fastueux de tous, inauguré pour l’Exposition de 1900 : pylônes dorés, amours et lampadaires. Son arche est très basse, exprès, pour ne pas gâcher la vue des Invalides."
+    "Le plus fastueux de tous, inauguré pour l’Exposition de 1900 : pylônes dorés, amours et lampadaires. Le tsar Nicolas II en posa la première pierre, car il porte le nom de son père et célèbre l’amitié franco-russe. Au milieu de l’arche, cherchez des nymphes : d’un côté celles de la Seine, de l’autre celles de la Neva. Son arche est très basse, exprès, pour ne pas gâcher la vue des Invalides."
    ],
    [
     "Pont de la Concorde",
-    "Beaucoup plus sobre, mais regardez ses pierres : une partie vient de la Bastille démolie. Les Parisiens pouvaient ainsi, disait-on, la piétiner à jamais."
+    "Beaucoup plus sobre, mais regardez ses pierres : une partie vient de la Bastille démolie. Les Parisiens pouvaient ainsi, disait-on, la piétiner à jamais. Il a changé de nom à chaque régime : pont Louis XVI, pont de la Révolution, pont de la Concorde. Il porta même douze statues géantes en marbre, si lourdes qu’il fallut les retirer."
    ],
    [
     "Orsay face au Louvre",
-    "D’un côté, une gare de 1900 devenue musée, avec ses grandes horloges. De l’autre, le Louvre, qui fut forteresse, puis palais, et dont la façade semble ne jamais finir."
+    "D’un côté, une gare de 1900 devenue musée, avec ses grandes horloges. Elle n’accueillait que des trains électriques, pour ne pas salir la voûte. On faillit la démolir pour construire un hôtel. Orson Welles, lui, y tourna Le Procès. De l’autre, le Louvre, qui fut forteresse, puis palais, et dont la façade semble ne jamais finir."
    ],
    [
     "Pont des Arts et Institut",
-    "Une passerelle de fer, et au bout une coupole : c’est l’Institut de France, où siègent les académiciens et leur dictionnaire. La passerelle a longtemps croulé sous les cadenas d’amoureux. Une partie du parapet a cédé, et la Ville les a tous retirés en 2015. Pour s’aimer à Paris, on se passe très bien de serrurerie."
+    "Une passerelle de fer, et au bout une coupole : c’est l’Institut de France, où siègent les académiciens et leur dictionnaire. La passerelle fut, en 1803, le premier pont de Paris en métal. Elle a longtemps croulé sous les cadenas d’amoureux. Une partie du parapet a cédé, et la Ville les a tous retirés en 2015. Pour s’aimer à Paris, on se passe très bien de serrurerie."
    ],
    [
     "Le square du Vert-Galant",
-    "Voici la pointe de l’île, un petit jardin au ras de l’eau. Le Vert-Galant, c’est Henri IV, surnommé ainsi pour ses nombreuses conquêtes. Sa statue veille juste au-dessus, sur le Pont Neuf."
+    "Voici la pointe de l’île, un petit jardin au ras de l’eau. Le Vert-Galant, c’est Henri IV, surnommé ainsi pour ses nombreuses conquêtes. Sa statue veille juste au-dessus, sur le Pont Neuf. Le jardin est environ sept mètres plus bas que le reste : c’est l’ancien niveau de l’île. C’est à cet endroit qu’en 1314 fut brûlé Jacques de Molay, dernier grand maître des Templiers."
    ],
    [
     "Pont Neuf",
-    "Il porte mal son nom : terminé en 1607, c’est le plus vieux pont de Paris. Sous la corniche, près de quatre cents visages grimaçants vous observent. Aucun n’est identique."
+    "Il porte mal son nom : terminé en 1607, c’est le plus vieux pont de Paris. Il était pourtant très moderne : pas de maisons dessus, et les premiers trottoirs de la ville. En 1985, l’artiste Christo l’emballa entièrement, dans quarante mille mètres carrés de toile. Sous la corniche, près de quatre cents visages grimaçants vous observent. Aucun n’est identique."
    ],
    [
     "Conciergerie et Notre-Dame",
-    "Des tours rondes au bord de l’eau : la Conciergerie, dernière prison de Marie-Antoinette. Puis Notre-Dame illuminée. Vous en connaissez maintenant l’intérieur ; la voici depuis la Seine, avant le demi-tour."
+    "Des tours rondes au bord de l’eau : la Conciergerie, dernière prison de Marie-Antoinette. Elle y arriva en pleine nuit, au début d’août 1793, et n’en sortit que le 16 octobre, pour l’échafaud. L’une de ces tours s’appelle Bonbec : on y pratiquait la torture, et les prisonniers finissaient par parler. Puis Notre-Dame illuminée. Vous en connaissez maintenant l’intérieur ; la voici depuis la Seine, avant le demi-tour."
    ]
   ],
   "w2": {
@@ -1395,11 +1395,11 @@ const S=[
   "g": [
    [
     "Une place pour se souvenir",
-    "Près de la station, le quai de Grenelle porte la mémoire du Vélodrome d’Hiver. Les 16 et 17 juillet 1942, près de treize mille Juifs, dont plus de quatre mille enfants, furent arrêtés à Paris et en banlieue. Beaucoup furent enfermés tout près d’ici. Un monument, au bord du fleuve, leur est dédié."
+    "Près de la station, le quai de Grenelle porte la mémoire du Vélodrome d’Hiver. Les 16 et 17 juillet 1942, près de treize mille Juifs, dont plus de quatre mille enfants, furent arrêtés à Paris et en banlieue. Plus de huit mille furent enfermés tout près d’ici, dans ce vélodrome, pendant cinq jours, presque sans nourriture, avec un seul point d’eau. C’est la police française qui les avait arrêtés. En 1995, le président Jacques Chirac a reconnu la responsabilité de l’État français. Un monument, au bord du fleuve, leur est dédié."
    ],
    [
     "Le viaduc de Passy",
-    "Si vous rentrez en métro, mettez-vous à droite. Après Bir-Hakeim, la ligne 6 franchit la Seine en plein air, et la tour illuminée vous dit au revoir. Marlon Brando a marché sur ce pont dans Le Dernier Tango à Paris, et Christopher Nolan y a tourné Inception."
+    "Si vous rentrez en métro, mettez-vous à droite. Après Bir-Hakeim, la ligne 6 franchit la Seine en plein air, et la tour illuminée vous dit au revoir. Le pont s’appelait d’abord pont de Passy. Il a pris en 1949 le nom d’une bataille du désert de Libye, où les Français libres résistèrent, en 1942, aux troupes de Rommel. Marlon Brando a marché sur ce pont dans Le Dernier Tango à Paris, et Christopher Nolan y a tourné Inception."
    ]
   ],
   "w2": {
@@ -1448,15 +1448,15 @@ const S=[
   "g": [
    [
     "La place des trois Dumas",
-    "Si vous passez par la place du Général-Catroux, vous y trouverez toute une famille. Alexandre Dumas, le père des Mousquetaires, sculpté par Gustave Doré. Son fils, l’auteur de La Dame aux camélias. Et de grandes chaînes brisées, pour le grand-père : le général Dumas, né esclave, devenu héros de la Révolution."
+    "Si vous passez par la place du Général-Catroux, vous y trouverez toute une famille. Alexandre Dumas, le père des Mousquetaires, sculpté par Gustave Doré. Derrière lui, d’Artagnan monte la garde. Son fils, l’auteur de La Dame aux camélias. Et de grandes chaînes brisées, pour le grand-père : le général Dumas, né esclave, devenu héros de la Révolution. Ces chaînes datent de 2009. Elles remplacent sa statue, fondue sous l’Occupation."
    ],
    [
     "Un château de brique",
-    "Sur la même place, cette folie de brique et de tourelles, digne des bords de Loire, est l’hôtel Gaillard. Un banquier l’a fait bâtir pour ses collections. C’est aujourd’hui Citéco, le musée de l’économie."
+    "Sur la même place, cette folie de brique et de tourelles, digne des bords de Loire, est l’hôtel Gaillard. L’architecte s’est surtout inspiré du château de Blois. Un banquier l’a fait bâtir pour ses collections. En 1885, il y donna un bal costumé pour plus de deux mille invités. La Banque de France racheta ensuite la maison, et y ajouta une salle des coffres. C’est aujourd’hui Citéco, le musée de l’économie."
    ],
    [
     "La rotonde des impôts",
-    "Cette jolie rotonde à colonnes, à l’entrée du parc, n’est pas un temple de l’amour. C’était un poste d’octroi, dessiné par Claude-Nicolas Ledoux, pour taxer les marchandises qui entraient dans Paris. Les Parisiens en firent un vers resté célèbre : le mur murant Paris rend Paris murmurant."
+    "Cette jolie rotonde à colonnes, à l’entrée du parc, n’est pas un temple de l’amour. C’était un poste d’octroi, dessiné par Claude-Nicolas Ledoux, pour taxer les marchandises qui entraient dans Paris. Le duc de Chartres se réserva la terrasse du haut, pour admirer son jardin. Il y avait une soixantaine de barrières comme celle-ci, le long d’un mur de vingt-quatre kilomètres. Les Parisiens en firent un vers resté célèbre : le mur murant Paris rend Paris murmurant."
    ]
   ],
   "w2": {
@@ -1519,31 +1519,31 @@ const S=[
   "g": [
    [
     "Le jardin des illusions",
-    "Le duc de Chartres voulait ici, vers 1778, réunir tous les temps et tous les lieux. Son décorateur, Carmontelle, a donc semé des fausses ruines comme un metteur en scène : une pyramide d’Égypte, un petit pont, une colonnade. Vous vous promenez dans un décor de théâtre."
+    "Le duc de Chartres voulait ici, vers 1778, réunir tous les temps et tous les lieux. Son décorateur, Carmontelle, a donc semé des fausses ruines comme un metteur en scène : une pyramide d’Égypte, un petit pont, une colonnade. Ne cherchez pas de logique, c’est voulu : il parlait d’un pays d’illusions. Vous vous promenez dans un décor de théâtre. Le parc que vous voyez a été redessiné sous le Second Empire, et Napoléon III l’inaugura en 1861."
    ],
    [
     "Le rescapé de l’Hôtel de Ville",
-    "Cherchez une arcade de pierre isolée, au bord d’une allée. Elle vient de l’ancien Hôtel de Ville, brûlé en 1871. Jeudi, vous avez vu la copie. Voici l’original, ou du moins ce qu’il en reste."
+    "Cherchez une arcade de pierre isolée, au bord d’une allée. Elle vient de l’ancien Hôtel de Ville, brûlé en 1871. Le premier bâtiment avait été commandé par François Ier, à un architecte italien surnommé Boccador. Après l’incendie, on dispersa quelques vestiges dans les jardins de Paris. Jeudi, vous avez vu la copie. Voici l’original, ou du moins ce qu’il en reste."
    ],
    [
     "La Naumachie",
-    "Ce bassin ovale bordé de colonnes imite les arènes où les Romains donnaient des batailles navales. Aujourd’hui, les seuls combattants sont des canards."
+    "Ce bassin ovale bordé de colonnes imite les arènes où les Romains donnaient des batailles navales. Les colonnes, elles, ont une histoire plus sérieuse : elles viennent d’un mausolée inachevé, la rotonde des Valois, que Catherine de Médicis avait voulu près de la basilique de Saint-Denis. Carmontelle récupéra ces pierres royales pour amuser les invités du duc. Aujourd’hui, les seuls combattants sont des canards."
    ],
    [
     "Les riches voisins",
-    "Regardez les hôtels particuliers dont les jardins touchent le parc. Autour de 1900, banquiers et collectionneurs voulaient tous habiter ici. L’un d’eux, Moïse de Camondo, a légué sa maison et ses collections à la France, en mémoire de son fils Nissim, mort à la guerre en 1917."
+    "Regardez les hôtels particuliers dont les jardins touchent le parc. Autour de 1900, banquiers et collectionneurs voulaient tous habiter ici. L’un d’eux, Moïse de Camondo, s’était fait bâtir un hôtel inspiré du Petit Trianon. Il a légué sa maison et ses collections à la France, en mémoire de son fils Nissim, mort à la guerre en 1917. Nissim était aviateur, et il avait vingt-cinq ans. La suite est plus sombre encore : sa sœur Béatrice, son mari et leurs deux enfants furent déportés, et moururent à Auschwitz. La maison est restée comme Moïse l’avait laissée."
    ],
    [
     "Tombé du ciel",
-    "Le 22 octobre 1797, André-Jacques Garnerin s’éleva en ballon au-dessus de ce parc, coupa la corde, et descendit sous une toile de soie. C’est l’un des tout premiers sauts en parachute de l’histoire, et la foule était à peu près où vous êtes."
+    "Le 22 octobre 1797, André-Jacques Garnerin s’éleva en ballon au-dessus de ce parc, coupa la corde, et descendit sous une toile de soie. C’est l’un des tout premiers sauts en parachute de l’histoire. La foule, à peu près où vous êtes, s’attendait à le voir mourir. Il s’en tira avec une entorse à la cheville. Deux ans plus tard, son élève Jeanne Labrosse, qui devint sa femme, fut la première femme à sauter en parachute."
    ],
    [
     "Le motif de Monet",
-    "Claude Monet est venu peindre ces pelouses et ces ombres dans les années 1870. En hiver, l’avantage est pour vous : sans les feuilles, on voit bien mieux l’architecture."
+    "Claude Monet est venu peindre ces pelouses et ces ombres dans les années 1870. Il en tira six tableaux, trois en 1876 et trois en 1878, à la même époque que ceux de la gare Saint-Lazare. D’un côté la vapeur, de l’autre les feuillages : le même homme, à quelques rues de distance. En hiver, l’avantage est pour vous : sans les feuilles, on voit bien mieux l’architecture."
    ],
    [
     "Chopin et ses voisins",
-    "Le parc est peuplé d’artistes de marbre. Frédéric Chopin est au piano, Charles Gounod n’est pas loin, et Maupassant et Musset ont aussi leur monument. Essayez de les trouver tous avant la sortie."
+    "Le parc est peuplé d’artistes de marbre. Frédéric Chopin est au piano, Charles Gounod n’est pas loin, et Maupassant et Musset ont aussi leur monument. Cherchez aussi un grand platane d’Orient : planté en 1814, il dépasse les trente mètres. Il était déjà là quand Chopin arriva à Paris, à vingt et un ans. Essayez de les trouver tous avant la sortie."
    ]
   ],
   "w2": {
@@ -1646,11 +1646,11 @@ const S=[
   "g": [
    [
     "Vous marchez sur un mur",
-    "Le boulevard de Courcelles suit le tracé du mur des Fermiers généraux, cette barrière fiscale abattue en 1860. Le métro de la ligne 2 passe en dessous. Un mur d’impôts devenu une ligne de métro : Paris recycle tout."
+    "Le boulevard de Courcelles suit le tracé du mur des Fermiers généraux, cette barrière fiscale abattue en 1860. Ce mur mesurait plus de trois mètres de haut, et faisait le tour de la ville. Le métro a presque tout suivi : la ligne 2 au nord, la ligne 6 au sud. Vous avez donc la ligne 2 sous les pieds. Un mur d’impôts devenu une ligne de métro : Paris recycle tout."
    ],
    [
     "L’art de choisir",
-    "Nous sommes début janvier : les vitrines débordent de galettes des rois. À la frangipane, c’est la tradition parisienne. Pour la baguette, demandez une tradition, et précisez bien cuite ou pas trop cuite : vous passerez pour des habitués. Et si vous prenez une galette pour le train, le plus jeune va sous la table."
+    "Nous sommes début janvier : les vitrines débordent de galettes des rois. À la frangipane, c’est la tradition parisienne. Pour la baguette, demandez une tradition, et précisez bien cuite ou pas trop cuite : vous passerez pour des habitués. La rue elle-même est très ancienne : c’était le chemin du village de Monceau, bien avant les immeubles. Et si vous prenez une galette pour le train, le plus jeune va sous la table, et désigne qui reçoit chaque part. Celle de l’Élysée, dit-on, n’a pas de fève : pas de roi au palais de la République."
    ]
   ],
   "w2": {
