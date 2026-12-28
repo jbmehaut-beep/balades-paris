@@ -35,12 +35,14 @@ const VILLES=[
   groupe:o=>o.i<6?'o':o.i<11?'n':o.i<13||o.i>16?'m':'e'},
  {id:'valenciennes',nom:'Valenciennes',texte:'L’Athènes du Nord : beffroi disparu, béguinage, remparts, casernes et prix de Rome.',photo:'p/v-hdv.jpg',carte:'V',balades:SV,
   quartiers:[['n','Place d’Armes','#7a2a86'],['v','Vieux-Valenciennes','#b3123f'],['s','Saint-Géry','#9a5a00'],['r','Remparts','#1a5fa8'],['p','Place Verte','#23704a'],['c','Casernes et Phénix','#0b6e78']],
-  groupe:o=>o.gr,titreVisite:'Valenciennes, quartier par quartier',visite:QUARTIERS_VALENCIENNES,carteVisite:'VT'}
+  groupe:o=>o.gr,titreVisite:'Valenciennes, quartier par quartier',visite:QUARTIERS_VALENCIENNES,carteVisite:'VT'},
+ {id:'famars',nom:'Famars',texte:'Le village des Sarrasins : une ville romaine, un trésor et quelques légendes.',photo:'p/f-chateau.jpg',carte:'FA',balades:SF,
+  quartiers:[['f','Le village','#9a5a00']],groupe:o=>o.gr}
 ];
 {
 const vue=document.getElementById('vue'),titre=document.getElementById('titre'),retour=document.getElementById('retour'),pages={};
 const accueil=()=>{const d=document.createElement('div');d.className='villes';
- d.innerHTML='<p>Choisissez une ville, puis une balade commentée.</p>'+VILLES.map(v=>`<a class="ville" href="#${v.id}"><img src="${v.photo}" alt=""><div><h2>${v.nom}</h2><p>${v.texte}</p><small>${v.balades.length} balades</small></div></a>`).join('');return d};
+ d.innerHTML='<p>Choisissez une ville, puis une balade commentée.</p>'+VILLES.map(v=>`<a class="ville" href="#${v.id}"><img src="${v.photo}" alt=""><div><h2>${v.nom}</h2><p>${v.texte}</p><small>${v.balades.length} balade${v.balades.length>1?'s':''}</small></div></a>`).join('');return d};
 const page=v=>{const d=document.createElement('div');d.className='cz';
  d.affiche=CARTE(d,v.balades.map(o=>({i:o.i,t:o.t,w:o.w2,m:WALK.mesure(o),gr:v.groupe(o)})),v.quartiers,{ville:v,vignettes:true,open:i=>WALK.open(v.balades.find(o=>o.i===i),navigator.geolocation?'gps':'pied')});
  d.children[2].after(VIRTUELLE.carte(v));return d};

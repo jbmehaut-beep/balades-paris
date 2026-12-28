@@ -26,7 +26,7 @@ const CARTE=(el,L,G,o)=>{
  function fiche(){const b=L.find(b=>b.i===sel);card.className=b?'':'vide';
   if(!b){card.innerHTML='<p>Touchez un numéro pour voir le circuit de la balade.</p>';return}
   o.photo?.(b.f);card.innerHTML=`<img data-f="${b.f}" src="${WALK.src(b.f)}" alt=""><div><h3>${b.n}. ${b.t}</h3><p>Départ : ${b.d}.</p><p class="dim">${b.q?b.q+' · ':''}${b.k}</p></div><div class="r"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${b.geo.map(n=>n.toFixed(5)).join(',')}&travelmode=transit">M’y rendre</a><button class="go" data-o="${b.i}">Démarrer</button></div>`}
- function tout(){ch.innerHTML=[[null,'Toutes les balades']].concat(G).map((g,i)=>`<button data-g="${i}" aria-pressed="${g[0]===gr}">${g[2]?`<i style="background:${g[2]}"></i>`:''}${g[1]}</button>`).join('');
+ function tout(){ch.hidden=G.length<2;ch.innerHTML=[[null,'Toutes les balades']].concat(G).map((g,i)=>`<button data-g="${i}" aria-pressed="${g[0]===gr}">${g[2]?`<i style="background:${g[2]}"></i>`:''}${g[1]}</button>`).join('');
   lis.innerHTML=vus().map(b=>{const n=`<i style="background:${col[b.gr]}">${b.n}</i>`;return `<button class="bal${o.vignettes?' ph':''}" data-o="${b.i}">${o.vignettes?`<span><img loading="lazy" src="${b.f}" alt="">${n}</span>`:n}<span><b>${b.t}</b><small>${b.q?b.q+' · ':''}${b.k}</small><small>Départ : ${b.d}</small></span><span aria-hidden="true">→</span></button>`}).join('');plan();fiche()}
  const choix=e=>{const g=e.target.closest('[data-n]');if(g){sel=+g.dataset.n;circuit=true;plan();fiche()}
   else if(e.target.closest('[data-ville]')){circuit=false;plan()}else return;
