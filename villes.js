@@ -46,9 +46,16 @@ const accueil=()=>{const d=document.createElement('div');d.className='villes';
 const page=v=>{const d=document.createElement('div');d.className='cz';
  d.affiche=CARTE(d,v.balades.map(o=>({i:o.i,t:o.t,w:o.w2,m:WALK.mesure(o),gr:v.groupe(o)})),v.quartiers,{ville:v,vignettes:true,open:i=>WALK.open(v.balades.find(o=>o.i===i),navigator.geolocation?'gps':'pied')});
  d.children[2].after(VIRTUELLE.carte(v));return d};
+/* adresse directe d'une ville : <ville>/ (page paris/index.html, etc.), qui porte la vignette affichée par les messageries */
+const envoi=document.createElement('button');envoi.id='envoi';titre.after(envoi);
+const dePage=()=>location.pathname.match(/([^/]+)\/(?:index\.html)?$/)?.[1];
+const actuelle=()=>VILLES.find(v=>v.id===(location.hash.slice(1)||dePage()));
+envoi.onclick=async()=>{const v=actuelle(),url=new URL(v.id+'/',document.baseURI).href;
+ if(navigator.share)return navigator.share({title:`${v.nom} · Guide touristique`,url}).catch(()=>{});
+ try{await navigator.clipboard.writeText(url);envoi.textContent='Lien copié';setTimeout(()=>envoi.textContent='Partager',2500)}catch{prompt('Adresse de cette ville :',url)}};
 /* l'adresse suit la ville, pour que le bouton retour et les liens partagés fonctionnent */
-function route(){const v=VILLES.find(v=>'#'+v.id===location.hash),k=v?v.id:'';WALK.close();VIRTUELLE.fermer();
+function route(){const v=actuelle(),k=v?v.id:'';WALK.close();VIRTUELLE.fermer();
  const neuf=!pages[k],d=pages[k]??=v?page(v):accueil();vue.replaceChildren(d);if(neuf)d.affiche?.();
- titre.textContent=v?v.nom:'Guide touristique';document.title=v?`${v.nom} · Guide touristique`:'Guide touristique';retour.hidden=!v;scrollTo(0,0)}
+ titre.textContent=v?v.nom:'Guide touristique';document.title=v?`${v.nom} · Guide touristique`:'Guide touristique';retour.hidden=envoi.hidden=!v;envoi.textContent='Partager';scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 }
