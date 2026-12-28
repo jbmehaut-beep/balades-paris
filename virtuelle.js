@@ -120,7 +120,7 @@ function fiche(){const e=V.E[n],intro=ph==='intro',fin=ph==='fin',f=!intro&&!fin
  $('vbk').disabled=!n;$('vmid').scrollTop=0;telephone()}
 /* commandes de l'écran verrouillé et du casque */
 function telephone(){const s=navigator.mediaSession;if(!s)return;const joue=ph==='marche'||ph==='arret',e=V?.E[n],f=joue&&photo(e);
- s.metadata=joue?new MediaMetadata({title:e.s[2],artist:V.R[e.r].t,album:V.titre,artwork:f?[{src:new URL(f,location.href).href}]:[]}):null;
+ s.metadata=joue?new MediaMetadata({title:e.s[2],artist:V.R[e.r].t,album:V.titre,artwork:f?[{src:new URL(f,document.baseURI).href}]:[]}):null;
  for(const [a,h] of [['play',()=>pause&&bascule()],['pause',()=>!pause&&bascule()],['previoustrack',()=>va(n-1)],['nexttrack',()=>va(n+1)]])try{s.setActionHandler(a,joue?h:null)}catch{}}
 
 /* l'enchaînement suit la voix : écran verrouillé, les animations s'arrêtent mais la visite continue */

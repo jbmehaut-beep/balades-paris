@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Valenciennes · Guide touristique</title>
+<!-- Adresse directe de la ville. Les messageries lisent la vignette ci-dessous ; le navigateur affiche ensuite la page d'accueil du guide, ouverte sur cette ville. -->
+<meta property="og:type" content="website"><meta property="og:site_name" content="Guide touristique"><meta property="og:title" content="Valenciennes · Guide touristique"><meta property="og:description" content="L’Athènes du Nord : beffroi disparu, béguinage, remparts, casernes et prix de Rome."><meta property="og:url" content="https://jbmehaut-beep.github.io/balades-paris/valenciennes/"><meta property="og:image" content="https://jbmehaut-beep.github.io/balades-paris/p/lien-valenciennes.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head><body><p><a href="../#valenciennes">Ouvrir le guide de Valenciennes</a></p><script>
+fetch('../index.html').then(r=>r.ok?r.text():Promise.reject()).then(t=>{const og=[...document.querySelectorAll('meta[property],meta[name^=twitter]')].map(m=>m.outerHTML).join('');
+ t=t.replace(/<meta (property="og|name="twitter)[^>]*>/g,'').replace('<head>','<head><base href="../">'+og);document.open();document.write(t);document.close()}).catch(()=>location.replace('../#valenciennes'));
+</script></body></html>
