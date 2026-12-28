@@ -23,10 +23,11 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .bal{display:grid;grid-template-columns:32px 1fr 20px;gap:12px;width:100%;text-align:left;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:12px 0;font-weight:400;justify-content:stretch}.bal b{display:block;font:400 20px/1.15 Gloock,serif}.bal small{display:block;font-size:14px;line-height:1.35;margin-top:3px;color:var(--soft)}.bal i{font:700 15px/32px Figtree,sans-serif;width:32px;height:32px;border-radius:16px;color:#fff;text-align:center}.bal.ph{grid-template-columns:84px 1fr 20px;margin:0}.bal.ph span:first-child{position:relative}.bal.ph img{width:84px;height:68px;max-height:none;object-fit:cover;border-radius:10px;display:block}.bal.ph i{position:absolute;left:-6px;top:-6px;box-shadow:0 0 0 2px var(--bg)}
 @media(max-width:350px){nav button{font-size:12px!important}}
 
-/* accueil : une carte par ville */
+/* accueil : une vignette par ville */
 header{display:flex;align-items:center;gap:14px;padding-inline:max(18px,calc(50vw - 362px))!important}#titre{font-size:26px}#retour{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center;white-space:nowrap}
-.villes{display:grid;gap:18px;padding-top:18px}.villes>p{color:var(--soft)}
-.ville{display:block;border-radius:16px;overflow:hidden;background:var(--wash);color:var(--ink);text-decoration:none}.ville img{display:block;width:100%;height:min(30dvh,250px);object-fit:cover}.ville div{padding:14px 16px 16px}.ville h2{font-size:28px}.ville p{margin-top:4px}.ville small{display:block;margin-top:6px;color:var(--act);font-weight:600;font-size:15px}
+.villes{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(155px,28%),1fr));gap:14px;padding-top:18px}.villes>p{grid-column:1/-1;color:var(--soft)}
+#envoi{margin-left:auto;min-height:44px;padding:4px 14px;background:none;color:#fff;border-color:#ffffff66;font-size:15px}
+.ville{display:block;border-radius:16px;overflow:hidden;background:var(--wash);color:var(--ink);text-decoration:none}.ville img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover}.ville div{padding:10px 12px 13px}.ville h2{font-size:22px}.ville p{margin-top:4px;font-size:15px;line-height:1.35}.ville small{display:block;margin-top:6px;color:var(--act);font-weight:600;font-size:15px}
 
 /* balade virtuelle */
 .virt{background:var(--plum);color:#fff;border-radius:14px;padding:12px 14px 14px}.virt h2{font-size:21px}.virt p{font-size:15px;line-height:1.35;margin:4px 0 10px}.virt button{width:100%;background:#fff;border-color:#fff;color:#4a1440}
