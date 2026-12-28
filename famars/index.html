@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Famars · Guide touristique</title>
+<!-- Adresse directe de la ville. Les messageries lisent la vignette ci-dessous ; le navigateur affiche ensuite la page d'accueil du guide, ouverte sur cette ville. -->
+<meta property="og:type" content="website"><meta property="og:site_name" content="Guide touristique"><meta property="og:title" content="Famars · Guide touristique"><meta property="og:description" content="Le village des Sarrasins : une ville romaine, un trésor et quelques légendes."><meta property="og:url" content="https://jbmehaut-beep.github.io/balades-paris/famars/"><meta property="og:image" content="https://jbmehaut-beep.github.io/balades-paris/p/lien-famars.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head><body><p><a href="../#famars">Ouvrir le guide de Famars</a></p><script>
+fetch('../index.html').then(r=>r.ok?r.text():Promise.reject()).then(t=>{const og=[...document.querySelectorAll('meta[property],meta[name^=twitter]')].map(m=>m.outerHTML).join('');
+ t=t.replace(/<meta (property="og|name="twitter)[^>]*>/g,'').replace('<head>','<head><base href="../">'+og);document.open();document.write(t);document.close()}).catch(()=>location.replace('../#famars'));
+</script></body></html>
